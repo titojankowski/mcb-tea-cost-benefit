@@ -1,0 +1,27 @@
+# Overview  (tab 1 of 18)
+A1    DRAFT - Marine Cloud Brightening: Cost, Benefit, and Planetary-Scale Assessment
+A3    Intent
+A4    The intent of this workbook is to do bottom up assessment of marine cloud brightening. The intent is to use the best available academic sources and connect those pieces together for this end to end assessment. Then we work through different delivery mechanisms, whether a dedicated vessel, piggybacking on a cargo ship, fixed platforms, or stationary vessels.
+A5    Methodology
+A6    Wherever possible, our intent is to use academic sources for inputs. On the last tab, references, you can find all the papers that we pulled data from. In this sense, we're pulling parts of a shelf and attempting to assemble them. As the foundation we take the exact numbers from Daniel Harrison's prototype in the Great Barrier Reef. However, these "parts" weren't built to be put together. This has two effects. One is that we may be connecting them together in the wrong order. The second is there are gaps, which means we make assumptions, which are not academically sourced.
+A7    How the Workbook is Organized
+A8    The workbook is broken roughly into two parts. The first section is modeling a machine/ship that spits out aerosol particles. The second section is then figuring out what the climate effect and outcome of those particles is.
+A9    Particle cost model (tabs 1-4): what it costs to produce and spray particles
+A10   1. Technology Description: the spray machine. CCN product = 30-1000 nm particles (Harrison 2025 convention).
+A11   2. Cost Inputs: the blue input cells (capital, energy, crew, unit costs).
+A12   3a. Outputs - Dedicated Vessel: levelized cost per tonne of aerosol (the anchor number).
+A13   3b/3c/3d: cheaper siting and delivery vs a dedicated vessel (piggyback, fixed platform, stationary).
+A14   4. Scenario Comparison: levelized cost per tonne of aerosol across 3a-3d, all side by side.
+A15   Cooling Costs and Benefit (tabs 5-6): what the cooling is worth.
+A16   5a/5b: $/tonne into $/unit cooling, the model the benefit tabs read (5a); sensitivity tornado of that answer (5b).
+A17   5c/5c-alt/5d: local benefits, reef bleaching relief (5c) and city heat deaths (5d).
+A18   6a: tonnes into global cooling via published Earth-system models. 6b/6c: value per degree-year vs climate damage functions.
+A21   Out of Scope: Monitoring, Reporting, Verification (MRV)
+A22   No MRV anywhere in this model: no measured forcing, no verification, no certification.
+A23   Also out of scope for this model are any other Marine ecosystem impacts besides cooling and its impacts as well as Large scale circulation response, i.e. what effects does cloud brightening to cool the water of the Great Barrier Reef by 1C have on other parts of the climate system
+A25   LEGEND
+A26   Black text = formula
+A27   Blue fill = inputs, you can change these.
+A28   Green text = pulled from another tab
+A30   QUESTIONS, COMMENTS, COMPLAINTS
+A31   Tito Jankowski, tito.jankowski@renphil.org

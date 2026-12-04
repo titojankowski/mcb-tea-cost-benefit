@@ -1,0 +1,137 @@
+# 5d. Benefit - Local - City  (tab 14 of 18)
+A1    Local Benefits: Heat-Death Reduction (City Cooling)
+A2    Same cooling model as 5c; here a degree buys lives, not bleaching relief. Chartered seasonal fleet. Order-of-magnitude only.
+A3    Local on-target delivery factor (applies to both profiles)
+B3    0.5
+C3    fraction
+D3    Fraction of sprayed cooling that reaches the target city (rest drifts off). Same factor on tab 5c.
+G3    Assumption (same factor as 5c).
+A4    Our Calculation - Deployment and Cost (Chartered Fleet)
+A5    Heat mortality +5.7% per 1C above threshold (RR 1.057, 326-city study). European heat plans bound the deliverable benefit (~25% reduction).
+A6    Input
+B6    Value
+C6    Unit
+D6    Source / basis
+G6    Sources
+A7    City area to cool
+B7    50000
+C7    hectares
+D7    A large metro core (500 km2).
+G7    Assumption (large metro core; 50,000 ha = 500 km2).
+A8    Peak cooling delivered
+B8    0.8
+C8    degC
+D8    Temperature shaved off the hottest part of extreme days.
+G8    Assumption (peak cooling shaved on hottest days).
+A9    Extreme-heat days per year
+B9    14
+C9    days
+D9    Average heatwave days (~13.7/yr in 2010s globally).
+G9    Literature-scale value: ~13.7 heatwave days/yr global average in 2010s ().
+A10   Coverage per tonne
+B10   ='5a. Cooling Model - Local'!B11
+C10   km2/tonne
+D10   Tab 5a area-per-tonne derivation.
+A11   Tonnes per season
+B11   =(B7/100/B10)*(B9/'5a. Cooling Model - Local'!B24)/$B$3
+C11   tonnes
+D11   Area / coverage per tonne x 3-day aerosol cycles over the heat days / delivery factor.
+A12   Per-vessel output during season
+B12   ='3a. Outputs - Dedicated Vessel'!$B$22*(B9/365)
+C12   tonnes
+D12   Annual per-vessel production (tab 2, at 33% utilization) x season fraction of year.
+A13   Vessels required for the season
+B13   =B11/B12
+C13   vessels
+D13   Season tonnage / per-vessel season output.
+A14   Charter rate, bareboat workboat class
+B14   ='2. Cost Inputs'!B56
+C14   $/vessel/week
+D14   Pulled from tab 2 B56. Hull and crew only; mounted gear is row 20.
+G14   Assumption: no market quote 
+A15   Season charter cost
+B15   =B13*(B9/7)*B14
+C15   $
+D15   Vessels x weeks of extreme heat x rate.
+A16   Temporary mounting & removal
+B16   =B13*'3b. Outputs - Ship Piggyback'!B5*2
+C16   $
+D16   Tab-3b containerized mounting per vessel, install + removal.
+A17   Seasonal operating (spray energy + technicians)
+B17   =B11*'2. Cost Inputs'!B24*'2. Cost Inputs'!D24+B13*'3b. Outputs - Ship Piggyback'!B7*(B9/365)
+C17   $
+D17   Spray energy + one technician per vessel for the season. Charter includes crew and hull.
+A18   Cost per season (chartered, incl. row 20)
+B18   =SUM(B15:B17)+B20
+C18   $
+D18   Pay only for the season: charter + mounting + seasonal operating. Same chartered-fleet frame as 5c.
+A19   Cost per hectare
+B19   =B18/B7
+C19   $/ha
+D19   Linear in area; same $/ha at any scale.
+A20   Mounted spray-train capital (season share)
+B20   =B13*B9*'2. Cost Inputs'!B58
+C20   $
+D20   Vessels x heat days x tab 2 B58. Included in row 18. Until 10/07 the city fleet carried no spray-train capital at all.
+A21   City ROI
+A22   City population
+B22   2000000
+C22   people
+D22   A mid-large city.
+G22   Assumption (mid-large city).
+A23   Baseline heat deaths / extreme season
+B23   200
+C23   deaths
+D23   Excess deaths in the city during the dangerous season, pre-intervention.
+G23   Assumption (baseline excess deaths per extreme season).
+A24   Mortality rise per degC
+B24   0.057
+C24   per degC
+D24   RR 1.057 per 1C above threshold (326-city study).
+G24   326-city study (as noted); 
+A25   Daily-mean realized cooling (RR basis)
+B25   =B8*B30
+C25   degC
+D25   RR 1.057 is against daily-mean temperature, not peak. 0.44 converts peak shaving to the daily-mean dose the epidemiology sees.
+A26   Deaths averted per season
+B26   =B23*(1-1/(1+B24)^B25)
+C26   deaths
+D26   Baseline deaths x reduction at realized daily-mean cooling. Availability is already inside 5a's realization factor, so no separate availability halving.
+A27   Value of a statistical life
+B27   10000000
+C27   $/life
+D27   Assumption: US federal range.
+G27   Assumption (US-federal-range VSL).
+A28   Value protected
+B28   =B26*B27
+C28   $
+D28   Deaths averted x statistical-life value.
+A29   ROI: value protected per dollar spent
+B29   =B28/B18
+C29   x
+D29   Per extreme-heat season, on the chartered-fleet cost.
+A30   Peak to daily-mean conversion
+B30   0.44
+C30   fraction
+D30   Share of a peak-hour cooling that shows up in the daily mean the mortality study uses. Assumption. Until 10/07 typed inside B25.
+A31   Gut Check - Comparison Anchors
+A32   No published targeted city cooling by MCB; first-of-kind profile. Two anchors bracket below: urban cooling economics; geoengineering epidemiology.
+A33   Input
+B33   Value
+C33   Unit
+D33   Source / basis
+A34   Urban passive cooling, benefit-cost range
+B34   1.5 - 15.2
+C34   $ per $1
+D34   Estrada et al. 2017 (1,692 cities), via World Bank Cool Cities primer. Net benefit per $1 of passive cooling.
+G34   Estrada et al. 2017, Nat. Clim. Change 7:403-406, p.2: Policy B BCR &quot;ranging from US$6.00 without GCC to US$15.24 under RCP8.5&quot;; Policy D &quot;between US$1.59 and US$3.96&quot;. Via World Bank Cool Cities primer.  Primer link: https://openknowledge.worldbank.org/handle/10986/34218
+A35   Solar geoengineering mortality benefit:risk
+B35   13
+C35   x
+D35   Harding, Keith, Vecchi & Yang 2024 (PNAS): stratospheric sulfate, mortality benefits vs risks. Only other published cooling-for-lives number.
+G35   Harding, Keith, Vecchi & Yang 2024 (PNAS),
+A36   This profile, benefit-cost at $10M statistical life
+B36   =B29
+C36   x
+D36   Benefit-cost at $10M per statistical life, on the daily-mean realized dose and the chartered cost.
+A37   =CONCATENATE("This profile (",TEXT(B29,"0.0"),"x on the daily-mean realized dose) sits at the top of the demonstrated urban-cooling range and near the global geoengineering mortality anchor. The dose basis is daily-mean, not instantaneous peak - the epidemiology does not support a peak-based dose.")

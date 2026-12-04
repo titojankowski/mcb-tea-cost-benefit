@@ -1,0 +1,107 @@
+# 5a. Cooling Model - Local  (tab 10 of 18)
+A1    Cost of Cooling: Cost per Unit of Cooling Produced
+A2    Converts cost per tonne of aerosol (from the TEA) into cost per unit of cooling, using the particle-size physics below.
+A4    Aerosol Delivery
+H4    Sources
+A5    Survival factor
+B5    0.3
+C5    fraction
+D5    Fraction surviving in-plume coagulation/deposition to cloud base. Open research gap (2025 plume review; CS-06 targets it). Range 0.1-0.5.
+H5    Hernandez-Jaramillo et al. 2025a, Front. Mar. Sci. 12:1450175, p.1: effectiveness "depends on what fraction of the sea salt aerosols are incorporated into clouds after being emitted"; still an open research gap, so 0.3 is a scenario choice.
+A6    Boundary-layer mixing depth
+B6    900
+C6    m
+D6    Measured: plumes reached cloud base at 825-900 m across five GBR campaigns (CS-06 Final Report 2025).
+H6    CS-06 Final Report 2025, p.2: "plumes consistently reached cloud base heights (800 - 900 metres) under typical trade-wind and low-wind speed doldrum type atmospheric conditions." ERL 2025 abstract: plume detected "just below cloud bases at 700-900 m altitudes".
+A7    Cloud susceptibility
+A8    Particles per tonne of salt
+B8    ='1. Technology Description'!B11
+C8    #/tonne
+D8    From tab 1
+A9    Background cloud droplet number
+B9    100
+C9    /cm3
+D9    Natural marine background. CS-06 2025 p.34: GBR runs 50-200/cm3, most common ~100.
+H9    CS-06 Final Report 2025, pp.25-26: "background CCN concentrations range from approximately 50 to 200 cm-3... The most common value is near 100 cm-3".
+A10   Required droplet addition
+B10   =(B18-1)*B9
+C10   /cm3
+D10   Spray up to the measured ceiling: 200 total - 100 background = add 100/cm3. Ceiling measured, CS-06 p.34.
+A11   Area per tonne
+B11   =B8*B5/(B10*1000000*B6*1000000)
+C11   km2/tonne
+D11   Particles available / needed per km2. Not applied as a factor: ~9 in 100 windowed arrivals don't activate at 0.5% SS (field-measured, ERL 2025); worse at 0.2% SS.
+A12   Critical activation diameter (Köhler threshold)
+B12   50
+C12   nm
+D12   Hernandez-Jaramillo 2025 (ERL): ~50 nm activates at 0.5% SS over the GBR; ~73 nm at 0.2% SS (trade-cumulus Hoppel minimum).
+H12   ERL 2025, p.9: "a critical diameter of ~ 50 nm at 0.5% supersaturation (SS) and ~73 nm at 0.2% SS" (GBR seawater).
+A13   Unused - do not wire (superseded by cloud availability)
+B13   0.43
+C13   fraction
+D13   Neutralized 2026-09-09: overlaps cloud availability, same weather gate, would double-count. No formulas reference this input.
+A14   Cloud Radiative Effect
+B15   Value
+C15   Unit
+D15   Notes
+H15   Sources
+A16   Cloud-top shortwave (daytime)
+B16   475
+C16   W/m2
+D16   Downwelling SW at cloud top, daytime marine. 24h-mean is lower; this is the active-cooling value.
+H16   Assumption (daytime marine cloud-top shortwave)
+A17   Marine cloud albedo
+B17   0.4
+C17   -
+D17   Stratocumulus deck albedo, ~0.5.
+H17   Assumption: literature-typical stratocumulus albedo. Talked with Graham who suggested 0.30 a lower range.
+A18   Droplet-number enhancement
+B18   1.3
+C18   x
+D18   Droplet-number enhancement vs background, capped at the measured ~200/cm3 ceiling (CS-06 p.34) = 200/background = 2.0x here.
+A19   Local forcing under brightened cloud
+B19   =B16*B17*(1-B17)*(1/3)*LN(B18)
+C19   W/m2
+D19   Twomey: Fsw x Ac x (1-Ac) x (1/3) x ln(Nd ratio)
+A20   Daytime averaging
+B20   0.4
+D20   Daytime averaging ~0.4: brightening only reflects sun by day, so 24-h forcing is ~0.3-0.5 of peak.
+H20   Assumption (daytime-averaging factor ~0.4).
+A21   Cloud availability
+B21   0.2
+D21   CS-01 Final Report 2025, p.11: susceptible low cloud in summer '20% at the north and increases to 55% at the south'.
+H21   CS-01 Final Report 2025, p.11: occurrence of susceptible low cloud in summer "is 20% at the north and increases to 55% at the south"
+A22   Realization Factor
+B22   =B21*B20
+D22   Daytime averaging x cloud availability. APPROXIMATION (noted 2026-11-18): assumes the sprayer runs on a fixed schedule (tab 3a B18) regardless of weather, so every particle gets this same factor. Not switching off in clear skies costs little here because spray energy is only ~17% of annual cost (tab 3a B7/B13); the vessel is paid for either way. Revisit for delivery options whose cost is mostly consumables (e.g. flares), where releasing only into susceptible cloud is worth far more.
+A23   Surface energy budget sensitivity
+A24   Aerosol lifetime
+B24   3
+C24   days
+D24   Boundary-layer residence (uncertain)
+H24   Assumption (boundary-layer residence; uncertain).
+A25   Local temperature sensitivity
+B25   0.0225
+C25   degC/(W/m2)
+D25   Local forcing to local surface cooling. Harrison et al. 2019, RRAP T14 report.
+H25   Harrison et al. 2019 (T14), pp.32-33: relationship "approximately linear... with the gradient of 0.225°C per 10 Wm-2 reduction in solar forcing"
+A27   From the Aerosol TEA
+B28   Value
+C28   Unit
+D28   Source
+A29   Levelized cost of aerosol
+B29   ='3a. Outputs - Dedicated Vessel'!G5
+C29   $/tonne of aerosol
+D29   Headline from the TEA Outputs tab
+A31   Cooling Conversion
+B32   Value
+C32   Unit
+D32   Notes / Source
+A33   Cooling produced per tonne of aerosol
+B33   =(B19*B25*(B11*100)*B24)*B20*B21
+C33   degC-ha-days/tonne
+D33   local forcing x local temperature sensitivity x area (ha) x lifetime (days) x realization
+A34   Cost of cooling produced
+B34   =B29/B33
+C34   $/degC-ha-day
+D34   Aerosol cost / cooling per tonne

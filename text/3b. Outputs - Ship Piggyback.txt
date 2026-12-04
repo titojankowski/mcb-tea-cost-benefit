@@ -1,0 +1,122 @@
+# 3b. Outputs - Ship Piggyback  (tab 6 of 18)
+A1    Container Ship Piggyback Scenario
+A2    Rent deck slots on container ships already running liners. The spray train is sized to its own 4.5 MW of generation (rows 40-43); liner schedules set the spray fraction.
+A3    Piggyback Assumptions
+B4    Value
+C4    Unit
+D4    Notes
+G4    Sources
+A5    Containerized mounting capital per vessel
+B5    100000
+C5    $/vessel
+D5    Gear mounting and integration only, no hull purchased
+G5    Assumption: gear mounting and integration only, no hull purchased.
+A6    Technicians per vessel
+B6    3
+C6    people
+D6    Ship crew already covered
+G6    Assumption: 3 technicians per vessel.
+A7    Technician annual cost
+B7    180000
+C7    $/person
+D7    Loaded annual cost
+G7    Assumption (loaded annual cost).
+A8    Energy price (own generation: tab 2 diesel rate)
+B8    ='2. Cost Inputs'!D24
+C8    $/kWh
+D8    The spray train brings its own gensets (tab 2 row 41 capex), so power is priced at the tab-2 diesel rate. Until 10/07 a separate "shipboard" $0.25 was typed here.
+G8    Assumption within noted range: grid ~$0.10-0.15, marine diesel generation ~$0.20-0.35/kWh.
+A9    Spray-train energy (compression + atomization)
+B9    ='2. Cost Inputs'!B24*B8*$B$43
+C9    $/yr
+D9    kWh/tonne x shipboard price x annual production
+A10   Deck-slot rental per vessel per year
+B10   2000000
+C10   $/vessel/yr
+D10   Assumption
+G10   Assumption (deck-slot rental per vessel-year).
+A11   Seawater skid, containerized (pumps, filtration, UV)
+B11   80000
+C11   $/vessel
+D11   Until 10/07 typed inside the row-22 formula.
+A12   Mission & Endurance
+A13   Spray time - moving (underway)
+B13   0.365296803652968
+C13   % of avail. time
+D13   % of available time spraying; host vessel is underway on its route regardless
+G13   Assumption: host vessel underway on its route regardless.
+A14   Spray time - on station
+B14   0
+C14   % of avail. time
+D14   Zero: host vessel does not hold station to spray
+G14   Structural zero: host vessel does not hold station to spray.
+A15   Transit time (no spray)
+B15   0
+C15   % of avail. time
+D15   Zero: no dedicated transit legs - host vessel is on its route
+G15   Structural zero: no dedicated transit legs.
+A16   Operating days per year
+B16   =(B13+B14+B15)*365*'2. Cost Inputs'!$B$5
+C16   days
+D16   = (spray + transit) % of available time x 365 x equipment availability
+A17   Fuel & endurance
+D17   Host vessel carries fuel; deck-slot rental covers logistics; no tank endurance limit
+A19   Recomputed Levelized Cost
+B20   $/yr
+C20   $/tonne of aerosol
+D20   Notes
+A21   Nozzles & compression capex
+B21   =B42*'2. Cost Inputs'!D40+B42*'1. Technology Description'!B17/1000*'2. Cost Inputs'!D41
+A22   Seawater skid + mounting
+B22   =B5+B11
+C22   Skid + container mounting, no hull (single vessel)
+A23   Total purchased equipment
+B23   =B21+B22
+A24   Total capex (x1.8 contingency)
+B24   =B23*(1+'2. Cost Inputs'!B49+'2. Cost Inputs'!B50+'2. Cost Inputs'!B51+'2. Cost Inputs'!B52)
+A25   Capital recovery factor
+B25   =('2. Cost Inputs'!B7*(1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6)/((1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6-1)
+A26   Annualized capital
+B26   =B24*B25
+C26   =B26/$B$43
+A27   Energy
+B27   =B9
+C27   =B27/$B$43
+D27   Spray-train energy at the shipboard price (B9). Until 10/07 this row priced energy again at the tab-2 diesel rate and the total added B9 on top, counting energy twice.
+A28   Technician (replaces crew)
+B28   =B6*B7
+C28   =B28/$B$43
+A29   Deck-slot rental
+B29   =B10
+C29   =B29/$B$43
+A30   Maintenance & insurance
+B30   =B24*'2. Cost Inputs'!B35
+C30   =B30/$B$43
+A31   Total Annual Cost
+B31   =(B26+B27+B28+B29+B30)
+A32   Levelized Cost per Tonne
+C32   =B31/$B$43
+A34   Container Ship vs Dedicated Vessel
+B35   Value
+C35   Unit
+D35   Notes
+A36   Dedicated vessel: $/tonne of aerosol
+B36   ='3a. Outputs - Dedicated Vessel'!G5
+C36   From main model
+A37   Container ship: $/tonne of aerosol
+B37   =C32
+A38   Cost relative to dedicated vessel
+B38   =B37/B36
+A40   Host-ship sizing (own generation)
+A41   Power per host ship, own gensets
+B41   4500
+C41   kW
+D41   4.5 MW of containerized gensets is 3 to 5 forty-foot boxes; with compressors the train takes ~20-30 TEU of slots. Sizes the train on this tab. Until 10/07 the train was tab 2's 10^16/s unit (4.2 MW) while 6c assumed 2 MW from the host.
+A42   Nozzles per host ship
+B42   =B41*1000/'1. Technology Description'!B17
+C42   nozzles
+D42   Power per ship / watts per nozzle (tab 1 B17).
+A43   Production per host ship
+B43   =($B$13+$B$14)*$B$42*'2. Cost Inputs'!$B$11
+C43   tonnes/yr
+D43   Spray fraction x nozzles x aerosol per nozzle-year (tab 2 B11). Read by 6c.

@@ -1,0 +1,956 @@
+# 3a. Outputs - Dedicated Vessel  (tab 5 of 18)
+A1    Output Sheet
+A3    Annualized Cost Build-up
+F3    Key Metrics
+A4    Component
+B4    Annual cost
+C4    $/tonne of aerosol
+D4    % of total
+F4    Metric
+G4    Value
+H4    Unit
+A5    Capital recovery factor
+B5    =('2. Cost Inputs'!B7*(1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6)/((1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6-1)
+F5    Levelized cost of aerosol
+G5    =B13/$B$22
+H5    $/tonne of aerosol
+A6    Annualized capital
+B6    ='2. Cost Inputs'!B53*B5
+C6    =B6/$B$22
+D6    =B6/$B$13
+F6    Annual aerosol production
+G6    =$B$22
+H6    tonnes/yr
+A7    Energy
+B7    ='2. Cost Inputs'!B24*'2. Cost Inputs'!D24*$B$22
+C7    =B7/$B$22
+D7    =B7/$B$13
+F7    Total capex
+G7    ='2. Cost Inputs'!B53
+H7    $
+A8    Seawater pumping + filtration
+B8    ='2. Cost Inputs'!B28*'2. Cost Inputs'!D28*$B$22
+C8    =B8/$B$22
+D8    =B8/$B$13
+F8    Total annual cost
+G8    =B13
+H8    $/yr
+A9    Seawater feedstock
+B9    ='2. Cost Inputs'!B20*'2. Cost Inputs'!D20*$B$22
+C9    =B9/$B$22
+D9    =B9/$B$13
+F9    Nozzles per system
+G9    ='2. Cost Inputs'!B13
+H9    nozzles
+A10   Crew
+B10   ='2. Cost Inputs'!B31*'2. Cost Inputs'!D31
+C10   =B10/$B$22
+D10   =B10/$B$13
+F10   Operating days per year
+G10   =B21
+H10   days/yr
+A11   Maintenance & insurance
+B11   ='2. Cost Inputs'!B53*'2. Cost Inputs'!B35
+C11   =B11/$B$22
+D11   =B11/$B$13
+F11   Spray power
+G11   ='2. Cost Inputs'!B14
+H11   kW
+A12   Vessel energy
+B12   =(B24+B25)*'2. Cost Inputs'!D25
+C12   =B12/$B$22
+D12   =B12/$B$13
+F12   Capex share of annual cost
+G12   =B6/B13
+H12   fraction
+A13   Total Annual Cost
+B13   =SUM(B6:B12)
+C13   =B13/$B$22
+D13   =1
+F13   Variable cost share
+G13   =(B7+B8)/B13
+H13   fraction
+F14   Cost per delivered tonne
+G14   =G5/'5a. Cooling Model - Local'!B5
+H14   $/tonne delivered at cloud base
+A16   Mission & Endurance
+A17   Component
+E17   Notes
+I17   Sources
+A18   Spray time - moving (underway)
+B18   0.365296803652968
+C18   % of avail. time
+E18   Spraying while the vessel is underway - the dedicated vessel sprays on the move
+I18   Assumption: dedicated vessel sprays underway.
+A19   Spray time - on station
+B19   0
+C19   % of avail. time
+E19   Spraying while holding station; zero for the dedicated vessel
+I19   Assumption: zero on-station for this scenario.
+A20   Transit time (no spray)
+B20   0.0365296803652968
+C20   % of avail. time
+E20   Repositioning between spray areas plus refuel legs; only propulsion+hotel burn
+I20   Assumption: repositioning + refuel legs.
+A21   Operating days per year
+B21   =(B18+B19+B20)*365*'2. Cost Inputs'!$B$5
+C21   days
+E21   = (spray + transit) % of available time x 365 x equipment availability
+A22   Effective production
+B22   =(B18+B19)*'2. Cost Inputs'!$B$15
+C22   tonnes/yr
+E22   = spray % x equipment-basis annual production (availability already applied)
+A23   Endurance per tank
+B23   =$B$26*'2. Cost Inputs'!B27/('2. Cost Inputs'!B25+'2. Cost Inputs'!B26)
+C23   days
+E23   90% of tank at combined underway burn (propulsion + hotel)
+A24   Vessel fuel per year (propulsion)
+B24   =(B18+B20)*365*'2. Cost Inputs'!$B$5*'2. Cost Inputs'!B25
+C24   L/yr
+E24   = (spray-moving + transit) % x 365 x availability x underway burn
+A25   Hotel fuel per year
+B25   =B21*'2. Cost Inputs'!B26
+C25   L/yr
+E25   = operating days x hotel burn
+A26   Usable fraction of fuel tank
+B26   0.9
+C26   fraction
+E26   Tanks are not run dry; 90% usable. Read by B23 here and by tab 3d. Until 10/07 typed inside both formulas.
+A27   Levelized cost per tonne of aerosol
+A28   Cost build-up with every tornado input at worst / base / best. Particle size fixed; only power per unit varies for nozzle improvements.
+A30   Component
+B30   Pessimistic
+C30   Base
+D30   Optimistic
+A31   Production (t/yr)
+B31   ='2. Cost Inputs'!B15*(B53/'2. Cost Inputs'!$B$5)
+C31   ='2. Cost Inputs'!B15*(C53/'2. Cost Inputs'!$B$5)
+D31   ='2. Cost Inputs'!B15*(D53/'2. Cost Inputs'!$B$5)
+A32   Energy intensity (kWh/tonne)
+B32   =B49*24/1000/('1. Technology Description'!B13/10^6)
+C32   =C49*24/1000/('1. Technology Description'!B13/10^6)
+D32   =D49*24/1000/('1. Technology Description'!B13/10^6)
+A33   Total capex ($)
+B33   =('2. Cost Inputs'!B13*B54+'2. Cost Inputs'!B13*B49/1000*B59+1*('2. Cost Inputs'!D42+'2. Cost Inputs'!D43+'2. Cost Inputs'!D44))*(1+'2. Cost Inputs'!B49+'2. Cost Inputs'!B50+'2. Cost Inputs'!B51+'2. Cost Inputs'!B52)
+C33   =('2. Cost Inputs'!B13*C54+'2. Cost Inputs'!B13*C49/1000*C59+1*('2. Cost Inputs'!D42+'2. Cost Inputs'!D43+'2. Cost Inputs'!D44))*(1+'2. Cost Inputs'!B49+'2. Cost Inputs'!B50+'2. Cost Inputs'!B51+'2. Cost Inputs'!B52)
+D33   =('2. Cost Inputs'!B13*D54+'2. Cost Inputs'!B13*D49/1000*D59+1*('2. Cost Inputs'!D42+'2. Cost Inputs'!D43+'2. Cost Inputs'!D44))*(1+'2. Cost Inputs'!B49+'2. Cost Inputs'!B50+'2. Cost Inputs'!B51+'2. Cost Inputs'!B52)
+A34   Capital recovery factor
+B34   =(B57*(1+B57)^'2. Cost Inputs'!B6)/((1+B57)^'2. Cost Inputs'!B6-1)
+C34   =(C57*(1+C57)^'2. Cost Inputs'!B6)/((1+C57)^'2. Cost Inputs'!B6-1)
+D34   =(D57*(1+D57)^'2. Cost Inputs'!B6)/((1+D57)^'2. Cost Inputs'!B6-1)
+A35   Annualized capital ($/yr)
+B35   =B33*B34
+C35   =C33*C34
+D35   =D33*D34
+A36   Spray energy ($/yr)
+B36   =B32*B58*B31
+C36   =C32*C58*C31
+D36   =D32*D58*D31
+A37   Seawater pumping + UV ($/yr)
+B37   ='2. Cost Inputs'!$B$28*'2. Cost Inputs'!$D$28*B31
+C37   ='2. Cost Inputs'!$B$28*'2. Cost Inputs'!$D$28*C31
+D37   ='2. Cost Inputs'!$B$28*'2. Cost Inputs'!$D$28*D31
+E37   kWh/tonne (tab 2 B28) x price x production for the case. Until 10/07 this row used litres where it needed cubic metres, 1,000x low on a ~$16/tonne line.
+A38   Crew ($/yr)
+B38   =1*6*B52
+C38   =1*6*C52
+D38   =1*6*D52
+A39   Maintenance & insurance ($/yr)
+B39   =B33*B56
+C39   =C33*C56
+D39   =D33*D56
+A40   Vessel energy ($/yr)
+B40   =B51*'2. Cost Inputs'!D25*1
+C40   =C51*'2. Cost Inputs'!D25*1
+D40   =D51*'2. Cost Inputs'!D25*1
+A41   Levelized cost ($/tonne)
+B41   =SUM(B35:B40)/B31
+C41   =SUM(C35:C40)/C31
+D41   =SUM(D35:D40)/D31
+A45   Sensitivity Analysis
+A47   Tornado Diagram Inputs
+A48   Variable
+B48   Pessimistic
+C48   Base Case
+D48   Optimistic
+E48   Units
+F48   Description
+I48   Live calc, drives the tornado (safe to hide columns R:AS)
+A49   Power per unit
+B49   =C49*1.5
+C49   ='1. Technology Description'!B17
+D49   =C49*0.1
+E49   W
+F49   Worst = 1.5x (degradation/losses). Best = 0.1x miracle machine (electrospray-class): same rate at one-tenth power.
+J49   d
+K49   util
+L49   disc
+M49   nozcost
+N49   compcost
+O49   vescost
+P49   maint
+Q49   eprice
+R49   vfuel
+S49   crew
+AJ49  $/tonne of aerosol
+A50   Particle output rate
+B50   =C50*0.85
+C50   ='1. Technology Description'!B8
+D50   =C50*1.15
+E50   particles/s
+F50   Harrison et al. 2025: field count rate runs ~15% above the lab value (2020 GBR trial vs CS-06 bench); +/-15% band.
+J50   ='1. Technology Description'!$B$10
+K50   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L50   ='2. Cost Inputs'!$B$7
+M50   ='2. Cost Inputs'!$D$40
+N50   ='2. Cost Inputs'!$D$41
+O50   ='2. Cost Inputs'!$D$43
+P50   ='2. Cost Inputs'!$B$35
+Q50   ='2. Cost Inputs'!$D$24
+R50   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S50   ='2. Cost Inputs'!$D$31
+T50   =PI()/6*(J50*10^-9)^3*2160
+U50   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T50*86400*1000
+V50   =U50*365*K50/1000000
+W50   =ROUNDUP($B$22/V50,0)
+X50   =W50*'1. Technology Description'!$B$17/1000
+Y50   =1
+Z50   =W50*M50+X50*N50+Y50*'2. Cost Inputs'!$D$42+Y50*O50+Y50*'2. Cost Inputs'!$D$44
+AA50  =Z50*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W50*M50+X50*N50+Y50*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB50  =(L50*(1+L50)^'2. Cost Inputs'!$B$6)/((1+L50)^'2. Cost Inputs'!$B$6-1)
+AC50  =AA50*AB50
+AD50  ='1. Technology Description'!$B$17*24/1000/(U50/1000000)
+AE50  =AD50*Q50*$B$22
+AF50  =Y50*6*S50
+AG50  =AA50*P50
+AH50  =R50*'2. Cost Inputs'!$D$25*Y50
+AI50  =AC50+AE50+AF50+AG50+AH50+(('1. Technology Description'!$B$24/(U50/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ50  =AI50/$B$22
+A51   Vessel fuel/yr
+B51   =C51*1.5
+C51   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+D51   =C51*0.5
+E51   L/vessel/yr
+F51   Propulsion + hotel, dedicated vessel
+J51   =$B$49
+K51   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L51   ='2. Cost Inputs'!$B$7
+M51   ='2. Cost Inputs'!$D$40
+N51   ='2. Cost Inputs'!$D$41
+O51   ='2. Cost Inputs'!$D$43
+P51   ='2. Cost Inputs'!$B$35
+Q51   ='2. Cost Inputs'!$D$24
+R51   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S51   ='2. Cost Inputs'!$D$31
+T51   =$T$50
+U51   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T51*86400*1000
+V51   =U51*365*K51/1000000
+W51   =ROUNDUP($B$22/V51,0)
+X51   =W51*J51/1000
+Y51   =1
+Z51   =W51*M51+X51*N51+Y51*'2. Cost Inputs'!$D$42+Y51*O51+Y51*'2. Cost Inputs'!$D$44
+AA51  =Z51*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W51*M51+X51*N51+Y51*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB51  =(L51*(1+L51)^'2. Cost Inputs'!$B$6)/((1+L51)^'2. Cost Inputs'!$B$6-1)
+AC51  =AA51*AB51
+AD51  =J51*24/1000/(U51/1000000)
+AE51  =AD51*Q51*$B$22
+AF51  =Y51*6*S51
+AG51  =AA51*P51
+AH51  =R51*'2. Cost Inputs'!$D$25*Y51
+AI51  =AC51+AE51+AF51+AG51+AH51+(('1. Technology Description'!$B$24/(U51/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ51  =AI51/$B$22
+A52   Crew cost
+B52   =C52*1.4
+C52   ='2. Cost Inputs'!D31
+D52   =C52*0.7
+E52   $/person
+F52   Annual loaded cost per crew
+J52   =$D$49
+K52   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L52   ='2. Cost Inputs'!$B$7
+M52   ='2. Cost Inputs'!$D$40
+N52   ='2. Cost Inputs'!$D$41
+O52   ='2. Cost Inputs'!$D$43
+P52   ='2. Cost Inputs'!$B$35
+Q52   ='2. Cost Inputs'!$D$24
+R52   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S52   ='2. Cost Inputs'!$D$31
+T52   =$T$50
+U52   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T52*86400*1000
+V52   =U52*365*K52/1000000
+W52   =ROUNDUP($B$22/V52,0)
+X52   =W52*J52/1000
+Y52   =1
+Z52   =W52*M52+X52*N52+Y52*'2. Cost Inputs'!$D$42+Y52*O52+Y52*'2. Cost Inputs'!$D$44
+AA52  =Z52*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W52*M52+X52*N52+Y52*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB52  =(L52*(1+L52)^'2. Cost Inputs'!$B$6)/((1+L52)^'2. Cost Inputs'!$B$6-1)
+AC52  =AA52*AB52
+AD52  =J52*24/1000/(U52/1000000)
+AE52  =AD52*Q52*$B$22
+AF52  =Y52*6*S52
+AG52  =AA52*P52
+AH52  =R52*'2. Cost Inputs'!$D$25*Y52
+AI52  =AC52+AE52+AF52+AG52+AH52+(('1. Technology Description'!$B$24/(U52/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ52  =AI52/$B$22
+A53   Annual utilization
+B53   =C53*0.6
+C53   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+D53   =C53*1.3
+E53   fraction
+F53   Spray-time fraction of year
+J53   ='1. Technology Description'!$B$10
+K53   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L53   ='2. Cost Inputs'!$B$7
+M53   ='2. Cost Inputs'!$D$40
+N53   ='2. Cost Inputs'!$D$41
+O53   ='2. Cost Inputs'!$D$43
+P53   ='2. Cost Inputs'!$B$35
+Q53   ='2. Cost Inputs'!$D$24
+R53   =$B$51
+S53   ='2. Cost Inputs'!$D$31
+T53   =PI()/6*(J53*10^-9)^3*2160
+U53   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T53*86400*1000
+V53   =U53*365*K53/1000000
+W53   =ROUNDUP($B$22/V53,0)
+X53   =W53*'1. Technology Description'!$B$17/1000
+Y53   =1
+Z53   =W53*M53+X53*N53+Y53*'2. Cost Inputs'!$D$42+Y53*O53+Y53*'2. Cost Inputs'!$D$44
+AA53  =Z53*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W53*M53+X53*N53+Y53*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB53  =(L53*(1+L53)^'2. Cost Inputs'!$B$6)/((1+L53)^'2. Cost Inputs'!$B$6-1)
+AC53  =AA53*AB53
+AD53  ='1. Technology Description'!$B$17*24/1000/(U53/1000000)
+AE53  =AD53*Q53*$B$22
+AF53  =Y53*6*S53
+AG53  =AA53*P53
+AH53  =R53*'2. Cost Inputs'!$D$25*Y53
+AI53  =AC53+AE53+AF53+AG53+AH53+(('1. Technology Description'!$B$24/(U53/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ53  =AI53/$B$22
+A54   Nozzle unit cost
+B54   ='2. Cost Inputs'!$H$43
+C54   ='2. Cost Inputs'!D40
+D54   ='2. Cost Inputs'!$H$41
+E54   $/nozzle
+F54   Installed cost per nozzle. Worst = $1,000 scenario (tab 2 H43), base = selected scenario (D40), best = $10 scenario (H41): the full published bracket (CS-07 p.31), not a multiple of the selection.
+I54   vessel fuel best
+J54   ='1. Technology Description'!$B$10
+K54   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L54   ='2. Cost Inputs'!$B$7
+M54   ='2. Cost Inputs'!$D$40
+N54   ='2. Cost Inputs'!$D$41
+O54   ='2. Cost Inputs'!$D$43
+P54   ='2. Cost Inputs'!$B$35
+Q54   ='2. Cost Inputs'!$D$24
+R54   =$D$51
+S54   ='2. Cost Inputs'!$D$31
+T54   =PI()/6*(J54*10^-9)^3*2160
+U54   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T54*86400*1000
+V54   =U54*365*K54/1000000
+W54   =ROUNDUP($B$22/V54,0)
+X54   =W54*'1. Technology Description'!$B$17/1000
+Y54   =1
+Z54   =W54*M54+X54*N54+Y54*'2. Cost Inputs'!$D$42+Y54*O54+Y54*'2. Cost Inputs'!$D$44
+AA54  =Z54*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W54*M54+X54*N54+Y54*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB54  =(L54*(1+L54)^'2. Cost Inputs'!$B$6)/((1+L54)^'2. Cost Inputs'!$B$6-1)
+AC54  =AA54*AB54
+AD54  ='1. Technology Description'!$B$17*24/1000/(U54/1000000)
+AE54  =AD54*Q54*$B$22
+AF54  =Y54*6*S54
+AG54  =AA54*P54
+AH54  =R54*'2. Cost Inputs'!$D$25*Y54
+AI54  =AC54+AE54+AF54+AG54+AH54+(('1. Technology Description'!$B$24/(U54/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ54  =AI54/$B$22
+A55   Vessel cost
+B55   =C55*1.5
+C55   ='2. Cost Inputs'!D43+'2. Cost Inputs'!D44
+D55   =C55*0.6
+E55   $/vessel
+F55   Spray vessel purchase + integration, per vessel
+I55   crew worst
+J55   ='1. Technology Description'!$B$10
+K55   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L55   ='2. Cost Inputs'!$B$7
+M55   ='2. Cost Inputs'!$D$40
+N55   ='2. Cost Inputs'!$D$41
+O55   ='2. Cost Inputs'!$D$43
+P55   ='2. Cost Inputs'!$B$35
+Q55   ='2. Cost Inputs'!$D$24
+R55   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S55   =$B$52
+T55   =PI()/6*(J55*10^-9)^3*2160
+U55   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T55*86400*1000
+V55   =U55*365*K55/1000000
+W55   =ROUNDUP($B$22/V55,0)
+X55   =W55*'1. Technology Description'!$B$17/1000
+Y55   =1
+Z55   =W55*M55+X55*N55+Y55*'2. Cost Inputs'!$D$42+Y55*O55+Y55*'2. Cost Inputs'!$D$44
+AA55  =Z55*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W55*M55+X55*N55+Y55*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB55  =(L55*(1+L55)^'2. Cost Inputs'!$B$6)/((1+L55)^'2. Cost Inputs'!$B$6-1)
+AC55  =AA55*AB55
+AD55  ='1. Technology Description'!$B$17*24/1000/(U55/1000000)
+AE55  =AD55*Q55*$B$22
+AF55  =Y55*6*S55
+AG55  =AA55*P55
+AH55  =R55*'2. Cost Inputs'!$D$25*Y55
+AI55  =AC55+AE55+AF55+AG55+AH55+(('1. Technology Description'!$B$24/(U55/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ55  =AI55/$B$22
+A56   Maintenance %
+B56   =C56*1.6
+C56   ='2. Cost Inputs'!B35
+D56   =C56*0.5
+E56   of capex/yr
+F56   Maintenance + insurance rate
+J56   ='1. Technology Description'!$B$10
+K56   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L56   ='2. Cost Inputs'!$B$7
+M56   ='2. Cost Inputs'!$D$40
+N56   ='2. Cost Inputs'!$D$41
+O56   ='2. Cost Inputs'!$D$43
+P56   ='2. Cost Inputs'!$B$35
+Q56   ='2. Cost Inputs'!$D$24
+R56   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S56   =$D$52
+T56   =PI()/6*(J56*10^-9)^3*2160
+U56   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T56*86400*1000
+V56   =U56*365*K56/1000000
+W56   =ROUNDUP($B$22/V56,0)
+X56   =W56*'1. Technology Description'!$B$17/1000
+Y56   =1
+Z56   =W56*M56+X56*N56+Y56*'2. Cost Inputs'!$D$42+Y56*O56+Y56*'2. Cost Inputs'!$D$44
+AA56  =Z56*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W56*M56+X56*N56+Y56*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB56  =(L56*(1+L56)^'2. Cost Inputs'!$B$6)/((1+L56)^'2. Cost Inputs'!$B$6-1)
+AC56  =AA56*AB56
+AD56  ='1. Technology Description'!$B$17*24/1000/(U56/1000000)
+AE56  =AD56*Q56*$B$22
+AF56  =Y56*6*S56
+AG56  =AA56*P56
+AH56  =R56*'2. Cost Inputs'!$D$25*Y56
+AI56  =AC56+AE56+AF56+AG56+AH56+(('1. Technology Description'!$B$24/(U56/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ56  =AI56/$B$22
+A57   Discount rate
+B57   =C57*1.5
+C57   ='2. Cost Inputs'!B7
+D57   =C57*0.6
+E57   fraction
+F57   Cost of capital
+I57   util worst
+J57   ='1. Technology Description'!$B$10
+K57   =$B$53
+L57   ='2. Cost Inputs'!$B$7
+M57   ='2. Cost Inputs'!$D$40
+N57   ='2. Cost Inputs'!$D$41
+O57   ='2. Cost Inputs'!$D$43
+P57   ='2. Cost Inputs'!$B$35
+Q57   ='2. Cost Inputs'!$D$24
+R57   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S57   ='2. Cost Inputs'!$D$31
+T57   =PI()/6*(J57*10^-9)^3*2160
+U57   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T57*86400*1000
+V57   =U57*365*K57/1000000
+W57   =ROUNDUP($B$22/V57,0)
+X57   =W57*'1. Technology Description'!$B$17/1000
+Y57   =1
+Z57   =W57*M57+X57*N57+Y57*'2. Cost Inputs'!$D$42+Y57*O57+Y57*'2. Cost Inputs'!$D$44
+AA57  =Z57*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W57*M57+X57*N57+Y57*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB57  =(L57*(1+L57)^'2. Cost Inputs'!$B$6)/((1+L57)^'2. Cost Inputs'!$B$6-1)
+AC57  =AA57*AB57
+AD57  ='1. Technology Description'!$B$17*24/1000/(U57/1000000)
+AE57  =AD57*Q57*$B$22
+AF57  =Y57*6*S57
+AG57  =AA57*P57
+AH57  =R57*'2. Cost Inputs'!$D$25*Y57
+AI57  =AC57+AE57+AF57+AG57+AH57+(('1. Technology Description'!$B$24/(U57/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ57  =AI57/$B$22
+A58   Energy price
+B58   =C58*1.5
+C58   ='2. Cost Inputs'!D24
+D58   =C58*0.6
+E58   $/kWh
+F58   Marine diesel price
+I58   util best
+J58   ='1. Technology Description'!$B$10
+K58   =$D$53
+L58   ='2. Cost Inputs'!$B$7
+M58   ='2. Cost Inputs'!$D$40
+N58   ='2. Cost Inputs'!$D$41
+O58   ='2. Cost Inputs'!$D$43
+P58   ='2. Cost Inputs'!$B$35
+Q58   ='2. Cost Inputs'!$D$24
+R58   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S58   ='2. Cost Inputs'!$D$31
+T58   =PI()/6*(J58*10^-9)^3*2160
+U58   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T58*86400*1000
+V58   =U58*365*K58/1000000
+W58   =ROUNDUP($B$22/V58,0)
+X58   =W58*'1. Technology Description'!$B$17/1000
+Y58   =1
+Z58   =W58*M58+X58*N58+Y58*'2. Cost Inputs'!$D$42+Y58*O58+Y58*'2. Cost Inputs'!$D$44
+AA58  =Z58*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W58*M58+X58*N58+Y58*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB58  =(L58*(1+L58)^'2. Cost Inputs'!$B$6)/((1+L58)^'2. Cost Inputs'!$B$6-1)
+AC58  =AA58*AB58
+AD58  ='1. Technology Description'!$B$17*24/1000/(U58/1000000)
+AE58  =AD58*Q58*$B$22
+AF58  =Y58*6*S58
+AG58  =AA58*P58
+AH58  =R58*'2. Cost Inputs'!$D$25*Y58
+AI58  =AC58+AE58+AF58+AG58+AH58+(('1. Technology Description'!$B$24/(U58/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ58  =AI58/$B$22
+A59   Compressor $/kW
+B59   =C59*1.5
+C59   ='2. Cost Inputs'!D41
+D59   =C59*0.6
+E59   $/kW
+F59   HP compressor + genset
+I59   nozzle cost worst
+J59   ='1. Technology Description'!$B$10
+K59   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L59   ='2. Cost Inputs'!$B$7
+M59   =$B$54
+N59   ='2. Cost Inputs'!$D$41
+O59   ='2. Cost Inputs'!$D$43
+P59   ='2. Cost Inputs'!$B$35
+Q59   ='2. Cost Inputs'!$D$24
+R59   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S59   ='2. Cost Inputs'!$D$31
+T59   =PI()/6*(J59*10^-9)^3*2160
+U59   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T59*86400*1000
+V59   =U59*365*K59/1000000
+W59   =ROUNDUP($B$22/V59,0)
+X59   =W59*'1. Technology Description'!$B$17/1000
+Y59   =1
+Z59   =W59*M59+X59*N59+Y59*'2. Cost Inputs'!$D$42+Y59*O59+Y59*'2. Cost Inputs'!$D$44
+AA59  =Z59*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W59*M59+X59*N59+Y59*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB59  =(L59*(1+L59)^'2. Cost Inputs'!$B$6)/((1+L59)^'2. Cost Inputs'!$B$6-1)
+AC59  =AA59*AB59
+AD59  ='1. Technology Description'!$B$17*24/1000/(U59/1000000)
+AE59  =AD59*Q59*$B$22
+AF59  =Y59*6*S59
+AG59  =AA59*P59
+AH59  =R59*'2. Cost Inputs'!$D$25*Y59
+AI59  =AC59+AE59+AF59+AG59+AH59+(('1. Technology Description'!$B$24/(U59/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ59  =AI59/$B$22
+J60   ='1. Technology Description'!$B$10
+K60   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L60   ='2. Cost Inputs'!$B$7
+M60   =$D$54
+N60   ='2. Cost Inputs'!$D$41
+O60   ='2. Cost Inputs'!$D$43
+P60   ='2. Cost Inputs'!$B$35
+Q60   ='2. Cost Inputs'!$D$24
+R60   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S60   ='2. Cost Inputs'!$D$31
+T60   =PI()/6*(J60*10^-9)^3*2160
+U60   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T60*86400*1000
+V60   =U60*365*K60/1000000
+W60   =ROUNDUP($B$22/V60,0)
+X60   =W60*'1. Technology Description'!$B$17/1000
+Y60   =1
+Z60   =W60*M60+X60*N60+Y60*'2. Cost Inputs'!$D$42+Y60*O60+Y60*'2. Cost Inputs'!$D$44
+AA60  =Z60*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W60*M60+X60*N60+Y60*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB60  =(L60*(1+L60)^'2. Cost Inputs'!$B$6)/((1+L60)^'2. Cost Inputs'!$B$6-1)
+AC60  =AA60*AB60
+AD60  ='1. Technology Description'!$B$17*24/1000/(U60/1000000)
+AE60  =AD60*Q60*$B$22
+AF60  =Y60*6*S60
+AG60  =AA60*P60
+AH60  =R60*'2. Cost Inputs'!$D$25*Y60
+AI60  =AC60+AE60+AF60+AG60+AH60+(('1. Technology Description'!$B$24/(U60/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ60  =AI60/$B$22
+I61   vessel cost worst
+J61   ='1. Technology Description'!$B$10
+K61   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L61   ='2. Cost Inputs'!$B$7
+M61   ='2. Cost Inputs'!$D$40
+N61   ='2. Cost Inputs'!$D$41
+O61   =$B$55
+P61   ='2. Cost Inputs'!$B$35
+Q61   ='2. Cost Inputs'!$D$24
+R61   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S61   ='2. Cost Inputs'!$D$31
+T61   =PI()/6*(J61*10^-9)^3*2160
+U61   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T61*86400*1000
+V61   =U61*365*K61/1000000
+W61   =ROUNDUP($B$22/V61,0)
+X61   =W61*'1. Technology Description'!$B$17/1000
+Y61   =1
+Z61   =W61*M61+X61*N61+Y61*'2. Cost Inputs'!$D$42+Y61*O61
+AA61  =Z61*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W61*M61+X61*N61+Y61*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB61  =(L61*(1+L61)^'2. Cost Inputs'!$B$6)/((1+L61)^'2. Cost Inputs'!$B$6-1)
+AC61  =AA61*AB61
+AD61  ='1. Technology Description'!$B$17*24/1000/(U61/1000000)
+AE61  =AD61*Q61*$B$22
+AF61  =Y61*6*S61
+AG61  =AA61*P61
+AH61  =R61*'2. Cost Inputs'!$D$25*Y61
+AI61  =AC61+AE61+AF61+AG61+AH61+(('1. Technology Description'!$B$24/(U61/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ61  =AI61/$B$22
+A62   Tornado chart data (helper)
+I62   vessel cost best
+J62   ='1. Technology Description'!$B$10
+K62   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L62   ='2. Cost Inputs'!$B$7
+M62   ='2. Cost Inputs'!$D$40
+N62   ='2. Cost Inputs'!$D$41
+O62   =$D$55
+P62   ='2. Cost Inputs'!$B$35
+Q62   ='2. Cost Inputs'!$D$24
+R62   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S62   ='2. Cost Inputs'!$D$31
+T62   =PI()/6*(J62*10^-9)^3*2160
+U62   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T62*86400*1000
+V62   =U62*365*K62/1000000
+W62   =ROUNDUP($B$22/V62,0)
+X62   =W62*'1. Technology Description'!$B$17/1000
+Y62   =1
+Z62   =W62*M62+X62*N62+Y62*'2. Cost Inputs'!$D$42+Y62*O62
+AA62  =Z62*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W62*M62+X62*N62+Y62*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB62  =(L62*(1+L62)^'2. Cost Inputs'!$B$6)/((1+L62)^'2. Cost Inputs'!$B$6-1)
+AC62  =AA62*AB62
+AD62  ='1. Technology Description'!$B$17*24/1000/(U62/1000000)
+AE62  =AD62*Q62*$B$22
+AF62  =Y62*6*S62
+AG62  =AA62*P62
+AH62  =R62*'2. Cost Inputs'!$D$25*Y62
+AI62  =AC62+AE62+AF62+AG62+AH62+(('1. Technology Description'!$B$24/(U62/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ62  =AI62/$B$22
+A63   Variable
+B63   spacer (hidden)
+C63   cost-reducing span
+D63   cost-raising span
+E63   max (label helper)
+I63   maint worst
+J63   ='1. Technology Description'!$B$10
+K63   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L63   ='2. Cost Inputs'!$B$7
+M63   ='2. Cost Inputs'!$D$40
+N63   ='2. Cost Inputs'!$D$41
+O63   ='2. Cost Inputs'!$D$43
+P63   =$B$56
+Q63   ='2. Cost Inputs'!$D$24
+R63   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S63   ='2. Cost Inputs'!$D$31
+T63   =PI()/6*(J63*10^-9)^3*2160
+U63   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T63*86400*1000
+V63   =U63*365*K63/1000000
+W63   =ROUNDUP($B$22/V63,0)
+X63   =W63*'1. Technology Description'!$B$17/1000
+Y63   =1
+Z63   =W63*M63+X63*N63+Y63*'2. Cost Inputs'!$D$42+Y63*O63+Y63*'2. Cost Inputs'!$D$44
+AA63  =Z63*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W63*M63+X63*N63+Y63*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB63  =(L63*(1+L63)^'2. Cost Inputs'!$B$6)/((1+L63)^'2. Cost Inputs'!$B$6-1)
+AC63  =AA63*AB63
+AD63  ='1. Technology Description'!$B$17*24/1000/(U63/1000000)
+AE63  =AD63*Q63*$B$22
+AF63  =Y63*6*S63
+AG63  =AA63*P63
+AH63  =R63*'2. Cost Inputs'!$D$25*Y63
+AI63  =AC63+AE63+AF63+AG63+AH63+(('1. Technology Description'!$B$24/(U63/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ63  =AI63/$B$22
+A64   Compressor $/kW
+B64   =MIN(AJ69,AJ70)
+C64   =$AJ$50-MIN(AJ69,AJ70)
+D64   =MAX(AJ69,AJ70)-$AJ$50
+E64   =MAX(AJ69,AJ70)
+I64   maint best
+J64   ='1. Technology Description'!$B$10
+K64   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L64   ='2. Cost Inputs'!$B$7
+M64   ='2. Cost Inputs'!$D$40
+N64   ='2. Cost Inputs'!$D$41
+O64   ='2. Cost Inputs'!$D$43
+P64   =$D$56
+Q64   ='2. Cost Inputs'!$D$24
+R64   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S64   ='2. Cost Inputs'!$D$31
+T64   =PI()/6*(J64*10^-9)^3*2160
+U64   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T64*86400*1000
+V64   =U64*365*K64/1000000
+W64   =ROUNDUP($B$22/V64,0)
+X64   =W64*'1. Technology Description'!$B$17/1000
+Y64   =1
+Z64   =W64*M64+X64*N64+Y64*'2. Cost Inputs'!$D$42+Y64*O64+Y64*'2. Cost Inputs'!$D$44
+AA64  =Z64*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W64*M64+X64*N64+Y64*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB64  =(L64*(1+L64)^'2. Cost Inputs'!$B$6)/((1+L64)^'2. Cost Inputs'!$B$6-1)
+AC64  =AA64*AB64
+AD64  ='1. Technology Description'!$B$17*24/1000/(U64/1000000)
+AE64  =AD64*Q64*$B$22
+AF64  =Y64*6*S64
+AG64  =AA64*P64
+AH64  =R64*'2. Cost Inputs'!$D$25*Y64
+AI64  =AC64+AE64+AF64+AG64+AH64+(('1. Technology Description'!$B$24/(U64/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ64  =AI64/$B$22
+A65   Energy price
+B65   =MIN(AJ67,AJ68)
+C65   =$AJ$50-MIN(AJ67,AJ68)
+D65   =MAX(AJ67,AJ68)-$AJ$50
+E65   =MAX(AJ67,AJ68)
+I65   disc worst
+J65   ='1. Technology Description'!$B$10
+K65   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L65   =$B$57
+M65   ='2. Cost Inputs'!$D$40
+N65   ='2. Cost Inputs'!$D$41
+O65   ='2. Cost Inputs'!$D$43
+P65   ='2. Cost Inputs'!$B$35
+Q65   ='2. Cost Inputs'!$D$24
+R65   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S65   ='2. Cost Inputs'!$D$31
+T65   =PI()/6*(J65*10^-9)^3*2160
+U65   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T65*86400*1000
+V65   =U65*365*K65/1000000
+W65   =ROUNDUP($B$22/V65,0)
+X65   =W65*'1. Technology Description'!$B$17/1000
+Y65   =1
+Z65   =W65*M65+X65*N65+Y65*'2. Cost Inputs'!$D$42+Y65*O65+Y65*'2. Cost Inputs'!$D$44
+AA65  =Z65*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W65*M65+X65*N65+Y65*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB65  =(L65*(1+L65)^'2. Cost Inputs'!$B$6)/((1+L65)^'2. Cost Inputs'!$B$6-1)
+AC65  =AA65*AB65
+AD65  ='1. Technology Description'!$B$17*24/1000/(U65/1000000)
+AE65  =AD65*Q65*$B$22
+AF65  =Y65*6*S65
+AG65  =AA65*P65
+AH65  =R65*'2. Cost Inputs'!$D$25*Y65
+AI65  =AC65+AE65+AF65+AG65+AH65+(('1. Technology Description'!$B$24/(U65/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ65  =AI65/$B$22
+A66   Discount rate
+B66   =MIN(AJ65,AJ66)
+C66   =$AJ$50-MIN(AJ65,AJ66)
+D66   =MAX(AJ65,AJ66)-$AJ$50
+E66   =MAX(AJ65,AJ66)
+I66   disc best
+J66   ='1. Technology Description'!$B$10
+K66   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L66   =$D$57
+M66   ='2. Cost Inputs'!$D$40
+N66   ='2. Cost Inputs'!$D$41
+O66   ='2. Cost Inputs'!$D$43
+P66   ='2. Cost Inputs'!$B$35
+Q66   ='2. Cost Inputs'!$D$24
+R66   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S66   ='2. Cost Inputs'!$D$31
+T66   =PI()/6*(J66*10^-9)^3*2160
+U66   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T66*86400*1000
+V66   =U66*365*K66/1000000
+W66   =ROUNDUP($B$22/V66,0)
+X66   =W66*'1. Technology Description'!$B$17/1000
+Y66   =1
+Z66   =W66*M66+X66*N66+Y66*'2. Cost Inputs'!$D$42+Y66*O66+Y66*'2. Cost Inputs'!$D$44
+AA66  =Z66*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W66*M66+X66*N66+Y66*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB66  =(L66*(1+L66)^'2. Cost Inputs'!$B$6)/((1+L66)^'2. Cost Inputs'!$B$6-1)
+AC66  =AA66*AB66
+AD66  ='1. Technology Description'!$B$17*24/1000/(U66/1000000)
+AE66  =AD66*Q66*$B$22
+AF66  =Y66*6*S66
+AG66  =AA66*P66
+AH66  =R66*'2. Cost Inputs'!$D$25*Y66
+AI66  =AC66+AE66+AF66+AG66+AH66+(('1. Technology Description'!$B$24/(U66/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ66  =AI66/$B$22
+A67   Maintenance %
+B67   =MIN(AJ63,AJ64)
+C67   =$AJ$50-MIN(AJ63,AJ64)
+D67   =MAX(AJ63,AJ64)-$AJ$50
+E67   =MAX(AJ63,AJ64)
+I67   energy price worst
+J67   ='1. Technology Description'!$B$10
+K67   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L67   ='2. Cost Inputs'!$B$7
+M67   ='2. Cost Inputs'!$D$40
+N67   ='2. Cost Inputs'!$D$41
+O67   ='2. Cost Inputs'!$D$43
+P67   ='2. Cost Inputs'!$B$35
+Q67   =$B$58
+R67   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S67   ='2. Cost Inputs'!$D$31
+T67   =PI()/6*(J67*10^-9)^3*2160
+U67   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T67*86400*1000
+V67   =U67*365*K67/1000000
+W67   =ROUNDUP($B$22/V67,0)
+X67   =W67*'1. Technology Description'!$B$17/1000
+Y67   =1
+Z67   =W67*M67+X67*N67+Y67*'2. Cost Inputs'!$D$42+Y67*O67+Y67*'2. Cost Inputs'!$D$44
+AA67  =Z67*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W67*M67+X67*N67+Y67*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB67  =(L67*(1+L67)^'2. Cost Inputs'!$B$6)/((1+L67)^'2. Cost Inputs'!$B$6-1)
+AC67  =AA67*AB67
+AD67  ='1. Technology Description'!$B$17*24/1000/(U67/1000000)
+AE67  =AD67*Q67*$B$22
+AF67  =Y67*6*S67
+AG67  =AA67*P67
+AH67  =R67*'2. Cost Inputs'!$D$25*Y67
+AI67  =AC67+AE67+AF67+AG67+AH67+(('1. Technology Description'!$B$24/(U67/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ67  =AI67/$B$22
+A68   Vessel cost
+B68   =MIN(AJ61,AJ62)
+C68   =$AJ$50-MIN(AJ61,AJ62)
+D68   =MAX(AJ61,AJ62)-$AJ$50
+E68   =MAX(AJ61,AJ62)
+I68   energy price best
+J68   ='1. Technology Description'!$B$10
+K68   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L68   ='2. Cost Inputs'!$B$7
+M68   ='2. Cost Inputs'!$D$40
+N68   ='2. Cost Inputs'!$D$41
+O68   ='2. Cost Inputs'!$D$43
+P68   ='2. Cost Inputs'!$B$35
+Q68   =$D$58
+R68   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S68   ='2. Cost Inputs'!$D$31
+T68   =PI()/6*(J68*10^-9)^3*2160
+U68   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T68*86400*1000
+V68   =U68*365*K68/1000000
+W68   =ROUNDUP($B$22/V68,0)
+X68   =W68*'1. Technology Description'!$B$17/1000
+Y68   =1
+Z68   =W68*M68+X68*N68+Y68*'2. Cost Inputs'!$D$42+Y68*O68+Y68*'2. Cost Inputs'!$D$44
+AA68  =Z68*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W68*M68+X68*N68+Y68*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB68  =(L68*(1+L68)^'2. Cost Inputs'!$B$6)/((1+L68)^'2. Cost Inputs'!$B$6-1)
+AC68  =AA68*AB68
+AD68  ='1. Technology Description'!$B$17*24/1000/(U68/1000000)
+AE68  =AD68*Q68*$B$22
+AF68  =Y68*6*S68
+AG68  =AA68*P68
+AH68  =R68*'2. Cost Inputs'!$D$25*Y68
+AI68  =AC68+AE68+AF68+AG68+AH68+(('1. Technology Description'!$B$24/(U68/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ68  =AI68/$B$22
+A69   Nozzle unit cost
+B69   =MIN(AJ59,AJ60)
+C69   =$AJ$50-MIN(AJ59,AJ60)
+D69   =MAX(AJ59,AJ60)-$AJ$50
+E69   =MAX(AJ59,AJ60)
+I69   compressor worst
+J69   ='1. Technology Description'!$B$10
+K69   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L69   ='2. Cost Inputs'!$B$7
+M69   ='2. Cost Inputs'!$D$40
+N69   =$B$59
+O69   ='2. Cost Inputs'!$D$43
+P69   ='2. Cost Inputs'!$B$35
+Q69   ='2. Cost Inputs'!$D$24
+R69   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S69   ='2. Cost Inputs'!$D$31
+T69   =PI()/6*(J69*10^-9)^3*2160
+U69   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T69*86400*1000
+V69   =U69*365*K69/1000000
+W69   =ROUNDUP($B$22/V69,0)
+X69   =W69*'1. Technology Description'!$B$17/1000
+Y69   =1
+Z69   =W69*M69+X69*N69+Y69*'2. Cost Inputs'!$D$42+Y69*O69+Y69*'2. Cost Inputs'!$D$44
+AA69  =Z69*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W69*M69+X69*N69+Y69*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB69  =(L69*(1+L69)^'2. Cost Inputs'!$B$6)/((1+L69)^'2. Cost Inputs'!$B$6-1)
+AC69  =AA69*AB69
+AD69  ='1. Technology Description'!$B$17*24/1000/(U69/1000000)
+AE69  =AD69*Q69*$B$22
+AF69  =Y69*6*S69
+AG69  =AA69*P69
+AH69  =R69*'2. Cost Inputs'!$D$25*Y69
+AI69  =AC69+AE69+AF69+AG69+AH69+(('1. Technology Description'!$B$24/(U69/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ69  =AI69/$B$22
+A70   Annual utilization
+B70   =MIN(AJ57,AJ58)
+C70   =$AJ$50-MIN(AJ57,AJ58)
+D70   =MAX(AJ57,AJ58)-$AJ$50
+E70   =MAX(AJ57,AJ58)
+I70   compressor best
+J70   ='1. Technology Description'!$B$10
+K70   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L70   ='2. Cost Inputs'!$B$7
+M70   ='2. Cost Inputs'!$D$40
+N70   =$D$59
+O70   ='2. Cost Inputs'!$D$43
+P70   ='2. Cost Inputs'!$B$35
+Q70   ='2. Cost Inputs'!$D$24
+R70   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S70   ='2. Cost Inputs'!$D$31
+T70   =PI()/6*(J70*10^-9)^3*2160
+U70   ='1. Technology Description'!$B$8*'1. Technology Description'!$B$9*T70*86400*1000
+V70   =U70*365*K70/1000000
+W70   =ROUNDUP($B$22/V70,0)
+X70   =W70*'1. Technology Description'!$B$17/1000
+Y70   =1
+Z70   =W70*M70+X70*N70+Y70*'2. Cost Inputs'!$D$42+Y70*O70+Y70*'2. Cost Inputs'!$D$44
+AA70  =Z70*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W70*M70+X70*N70+Y70*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB70  =(L70*(1+L70)^'2. Cost Inputs'!$B$6)/((1+L70)^'2. Cost Inputs'!$B$6-1)
+AC70  =AA70*AB70
+AD70  ='1. Technology Description'!$B$17*24/1000/(U70/1000000)
+AE70  =AD70*Q70*$B$22
+AF70  =Y70*6*S70
+AG70  =AA70*P70
+AH70  =R70*'2. Cost Inputs'!$D$25*Y70
+AI70  =AC70+AE70+AF70+AG70+AH70+(('1. Technology Description'!$B$24/(U70/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ70  =AI70/$B$22
+A71   Crew cost
+B71   =MIN(AJ55,AJ56)
+C71   =$AJ$50-MIN(AJ55,AJ56)
+D71   =MAX(AJ55,AJ56)-$AJ$50
+E71   =MAX(AJ55,AJ56)
+I71   Particle rate worst
+J71   ='1. Technology Description'!$B$10
+K71   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L71   ='2. Cost Inputs'!$B$7
+M71   ='2. Cost Inputs'!$D$40
+N71   ='2. Cost Inputs'!$D$41
+O71   ='2. Cost Inputs'!$D$43
+P71   ='2. Cost Inputs'!$B$35
+Q71   ='2. Cost Inputs'!$D$24
+R71   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S71   ='2. Cost Inputs'!$D$31
+T71   =PI()/6*(J71*10^-9)^3*2160
+U71   =$B$50*'1. Technology Description'!$B$9*T71*86400*1000
+V71   =U71*365*K71/1000000
+W71   =ROUNDUP($B$22/V71,0)
+X71   =W71*'1. Technology Description'!$B$17/1000
+Y71   =1
+Z71   =W71*M71+X71*N71+Y71*'2. Cost Inputs'!$D$42+Y71*O71+Y71*'2. Cost Inputs'!$D$44
+AA71  =Z71*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W71*M71+X71*N71+Y71*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB71  =(L71*(1+L71)^'2. Cost Inputs'!$B$6)/((1+L71)^'2. Cost Inputs'!$B$6-1)
+AC71  =AA71*AB71
+AD71  ='1. Technology Description'!$B$17*24/1000/(U71/1000000)
+AE71  =AD71*Q71*$B$22
+AF71  =Y71*6*S71
+AG71  =AA71*P71
+AH71  =R71*'2. Cost Inputs'!$D$25*Y71
+AI71  =AC71+AE71+AF71+AG71+AH71+(('1. Technology Description'!$B$24/(U71/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ71  =AI71/$B$22
+A72   Vessel fuel/yr
+B72   =MIN(AJ53,AJ54)
+C72   =$AJ$50-MIN(AJ53,AJ54)
+D72   =MAX(AJ53,AJ54)-$AJ$50
+E72   =MAX(AJ53,AJ54)
+I72   Particle rate best
+J72   ='1. Technology Description'!$B$10
+K72   =($B$18+$B$19)*'2. Cost Inputs'!$B$5
+L72   ='2. Cost Inputs'!$B$7
+M72   ='2. Cost Inputs'!$D$40
+N72   ='2. Cost Inputs'!$D$41
+O72   ='2. Cost Inputs'!$D$43
+P72   ='2. Cost Inputs'!$B$35
+Q72   ='2. Cost Inputs'!$D$24
+R72   =('2. Cost Inputs'!$B$25*($B$18+$B$20)*365*'2. Cost Inputs'!$B$5)
+S72   ='2. Cost Inputs'!$D$31
+T72   =PI()/6*(J72*10^-9)^3*2160
+U72   =$D$50*'1. Technology Description'!$B$9*T72*86400*1000
+V72   =U72*365*K72/1000000
+W72   =ROUNDUP($B$22/V72,0)
+X72   =W72*'1. Technology Description'!$B$17/1000
+Y72   =1
+Z72   =W72*M72+X72*N72+Y72*'2. Cost Inputs'!$D$42+Y72*O72+Y72*'2. Cost Inputs'!$D$44
+AA72  =Z72*(1+'2. Cost Inputs'!$B$49+'2. Cost Inputs'!$B$50+'2. Cost Inputs'!$B$52)+(W72*M72+X72*N72+Y72*'2. Cost Inputs'!$D$42)*'2. Cost Inputs'!$B$51
+AB72  =(L72*(1+L72)^'2. Cost Inputs'!$B$6)/((1+L72)^'2. Cost Inputs'!$B$6-1)
+AC72  =AA72*AB72
+AD72  ='1. Technology Description'!$B$17*24/1000/(U72/1000000)
+AE72  =AD72*Q72*$B$22
+AF72  =Y72*6*S72
+AG72  =AA72*P72
+AH72  =R72*'2. Cost Inputs'!$D$25*Y72
+AI72  =AC72+AE72+AF72+AG72+AH72+(('1. Technology Description'!$B$24/(U72/1000000)/1000)*'1. Technology Description'!$B$26*'2. Cost Inputs'!$D$28*$B$22)
+AJ72  =AI72/$B$22
+A73   Particle output rate
+B73   =MIN(AJ71,AJ72)
+C73   =$AJ$50-MIN(AJ71,AJ72)
+D73   =MAX(AJ71,AJ72)-$AJ$50
+E73   =MAX(AJ71,AJ72)
+I73   PPS worst
+A74   Power per unit
+B74   =MIN(AJ51,AJ52)
+C74   =$AJ$50-MIN(AJ51,AJ52)
+D74   =MAX(AJ51,AJ52)-$AJ$50
+E74   =MAX(AJ51,AJ52)
+I74   PPS best

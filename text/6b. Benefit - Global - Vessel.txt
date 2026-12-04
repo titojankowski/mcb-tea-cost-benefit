@@ -1,0 +1,89 @@
+# 6b. Benefit - Global - Vessel  (tab 16 of 18)
+A1    Global Cooling via Dedicated Vessel: Cost and Benefit-Cost
+A2    One cost basis here: the dedicated spray vessel, levelized on 3a. Tonnage from 6a; the cheaper piggyback case is 6c.
+A4    A. Cost to cool the planet (dedicated vessel)
+A5    Target global cooling
+B5    ='6a. Cooling Model - Global'!B31
+C5    K
+A6    Cost per tonne (dedicated vessel, tab 3a base)
+B6    ='3a. Outputs - Dedicated Vessel'!G5
+C6    $/tonne
+A7    Tonnage per model from 6a (midlatitude), restated at 150 nm and grossed up for survival; cost at 3a dedicated-vessel levelized.
+A9    Model
+B9    Efficiency (K per Tg/yr)
+C9    Tg/yr (150 nm basis)
+D9    Tons/yr (150 nm, post-survival)
+E9    $/yr
+A10   CESM2
+B10   ='6a. Cooling Model - Global'!B34
+C10   ='6a. Cooling Model - Global'!G34
+D10   ='6a. Cooling Model - Global'!I34
+E10   =D10*$B$6
+A11   CESM2-Ghosh
+B11   ='6a. Cooling Model - Global'!B35
+C11   ='6a. Cooling Model - Global'!G35
+D11   ='6a. Cooling Model - Global'!I35
+E11   =D11*$B$6
+A12   E3SMv2
+B12   ='6a. Cooling Model - Global'!B36
+C12   ='6a. Cooling Model - Global'!G36
+D12   ='6a. Cooling Model - Global'!I36
+E12   =D12*$B$6
+A13   UKESM1.0
+B13   ='6a. Cooling Model - Global'!B37
+C13   ='6a. Cooling Model - Global'!G37
+D13   ='6a. Cooling Model - Global'!I37
+E13   =D13*$B$6
+A14   B. What a degree-year of cooling is worth
+A15   Damage-function lookup: do not reinvent, look up damage per degree and multiply. Low/central/high band: the three anchors are different kinds of quantity, so read the band as scenario spread, not a confidence interval. Break-even depends on the cost scenario.
+A16   Global GDP
+B16   ='6a. Cooling Model - Global'!$B$42
+C16   $ trillion
+E16   Pulled from tab 6a (B42).
+A17   Target global cooling (from A above)
+B17   =B5
+C17   K
+A19   Damage estimate
+B19   % GDP per degC
+C19   $B/degC-yr
+D19   Value of target cooling ($B/yr)
+E19   Source
+A20   Low (older IAM / Nordhaus-style)
+B20   ='6a. Cooling Model - Global'!$B$43
+C20   =B16*1000*B20/100
+D20   =C20*B17
+E20   Pulled from tab 6a (B43); source there.
+A21   Central (statistical class; Burke et al. 2015 anchor)
+B21   ='6a. Cooling Model - Global'!$B$44
+C21   =B16*1000*B21/100
+D21   =C21*B17
+E21   Pulled from tab 6a (B44); source there.
+A22   High (Bilal-Kanzig 2024)
+B22   ='6a. Cooling Model - Global'!$B$45
+C22   =B16*1000*B22/100
+D22   =C22*B17
+E22   Pulled from tab 6a (B45); source there.
+A23   All values $B/yr: global GDP ($110T) x damage %/degC. One degree-year ≈ $700B low, $3,600B central, $13,000B high. Central = Burke 2015 at 3.3%/degC (post-Kotz retraction).
+A25   C. Benefit-cost ratio
+A26   Value of the cooling (section B, central damage estimate) divided by its cost (section A).
+A28   Cost case (model)
+B28   Cost ($B/yr)
+C28   Value ($B/yr, central damage)
+D28   Benefit-cost ratio
+A29   CESM2 (optimistic)
+B29   =E10
+C29   =$D$21*10^9
+D29   =C29/B29
+A30   CESM2-Ghosh (most optimistic)
+B30   =E11
+C30   =$D$21*10^9
+D30   =C30/B30
+A31   E3SMv2 (central)
+B31   =E12
+C31   =$D$21*10^9
+D31   =C31/B31
+A32   UKESM1 (pessimistic, our size)
+B32   =E13
+C32   =$D$21*10^9
+D32   =C32/B32
+A33   Benefit-cost at the dedicated-vessel cost from tab 3a. Piggyback scenario and fleet numbers on 6c.

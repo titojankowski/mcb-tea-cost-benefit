@@ -1,0 +1,177 @@
+# 6a. Cooling Model - Global  (tab 15 of 18)
+A1    Global Cooling Model: Tonnage to Cooling via Earth-System Models
+A2    Tonnes of sea salt per year into global cooling, via published regional simulations from three ESMs seeding real ocean regions. Includes cloud adjustments and feedbacks the bottom-up model omits.
+A3    Basis conversion: CESM2/E3SMv2 emit 90 nm, UKESM1 172 nm (Hirasawa 2026, J. Climate). Restate tonnages at our 150 nm by (d_ours/d_model)^3 x (model CCN fraction / our CCN fraction), so we match cloud droplets, not raw particle counts; CCN fractions from Hirasawa 2026 preprint, Table 1). Then gross up for plume survival; ESMs emit diffuse fluxes, ours is a point source.  Assumes (1) forcing is mostly cloud forcing, roughly true for CESM2, and (2) our 150 nm and the models' 90/172 nm particles stay airborne with an equally long lifetime.
+A4    A. Published region-to-global conversion
+A5    Hirasawa et al. 2026, J. Climate 39(2): 14 regions, 3 models, equal-forcing emissions. Midlatitude oceans beat the classic subtropical stratocumulus trio in all three models: stronger forcing per ton, better feedbacks, no remote warming patches.
+A6    Strategy
+B6    Model
+C6    Emission (Tg/yr)
+D6    Global cooling (K)
+E6    Efficiency (K per Tg/yr)
+G6    Notes
+A7    Subtropical (3 regions)
+B7    CESM2
+C7    7.5
+D7    -1.042
+E7    -0.14
+G7    Optimistic end. CESM2 sits at the upper end of CMIP6 aerosol-cloud forcing.
+A8    Subtropical (3 regions)
+B8    E3SMv2
+C8    49.5
+D8    -1.145
+E8    -0.0231
+G8    Middle of the envelope.
+A9    Subtropical (3 regions)
+B9    UKESM1.0
+C9    150
+D9    -1.134
+E9    -0.00756
+G9    Pessimistic end. Emits 172nm particles, closest to our 150nm design point.
+A10   Midlatitude (5 regions)
+B10   CESM2
+C10   12.5
+D10   -2.948
+E10   -0.236
+G10   Strongest efficiency in the study.
+A11   Midlatitude (5 regions)
+B11   E3SMv2
+C11   82.5
+D11   -3.065
+E11   -0.0372
+A12   Midlatitude (5 regions)
+B12   UKESM1.0
+C12   250
+D12   -1.886
+E12   -0.00754
+A13   Midlatitude (5 regions)
+B13   CESM2-Ghosh
+C13   =C10
+D13   =D10*(12.9/7.21)
+E13   =D13/C13
+G13   Scaled from CESM2 by salt needed for -2 W/m2: CESM2 12.9 vs CESM2-Ghosh 7.21 Tg/yr (Hirasawa 2026 preprint, Table 2). Same model and particles, newer activation scheme (Ghosh et al. 2025). Cooling is scaled, not a simulated run.
+A14   B. The 20-30x climate model spread
+A15   Models disagree ~order-of-magnitude on tons for equal forcing (2.5 vs 50 Tg/yr per region). Part cloud susceptibility, part particle size: count per ton scales 1/d^3.
+A16   CESM2 emitted size
+B16   90
+C16   nm
+D16   0.157
+E16   CCN fraction
+G16   Model CCN fraction (Hirasawa 2026 preprint, Table 1)
+A17    CESM2-Ghosh emitted size
+B17   90
+C17   nm
+D17   0.157
+E17   CCN fraction
+G17   Model CCN fraction (Hirasawa 2026 preprint, Table 1)
+A18   E3SMv2 emitted size
+B18   90
+C18   nm
+D18   0.131
+E18   CCN fraction
+G18   Model CCN fraction (Hirasawa 2026 preprint, Table 1)
+A19   UKESM1.0 emitted size
+B19   172
+C19   nm
+D19   0.805
+E19   CCN fraction
+G19   Model CCN fraction (Hirasawa 2026 preprint, Table 1)
+A20   Our design point
+B20   ='1. Technology Description'!B10
+C20   nm
+D20   ='1. Technology Description'!B9
+A22   C. Bottom up gut check
+A23   Our bottom-up chain implies a global forcing per Tg/yr. Compare with each model's per-region efficiency (about -0.6 W/m2 per region at nominal):
+A24   Our forcing per Tg/yr (delivery- and activation-adjusted)
+B24   =('5a. Cooling Model - Local'!B19*'5a. Cooling Model - Local'!B11*10^6/(5.1*10^14)*('5a. Cooling Model - Local'!B24/365)*10^6)*'5a. Cooling Model - Local'!B22
+C24   ESM restated at our basis
+G24   Local forcing x area / Earth area x lifetime. Now includes the realization factor, so apples-to-apples with the published all-weather efficiencies.
+A25   CESM2 implied forcing efficiency
+B25   0.24
+C25   =B25*($B$16/$B$20)^3*$D$20/D16
+D25   x (d_model/d_ours)^3 x (our CCN fraction / model CCN fraction): a tonne of 90 nm holds (150/90)^3 = 4.6x more particles than 150 nm, but only 15.7% of CESM2's become droplets vs our 71%, so per tonne the two make about the same number of droplets
+A26   E3SMv2 implied forcing efficiency
+B26   0.0364
+C26   =B26*($B$18/$B$20)^3*$D$20/D18
+A27   UKESM1.0 implied forcing efficiency
+B27   0.012
+C27   =B27*($B$19/$B$20)^3*$D$20/D19
+A29   D. Aerosol required for 1 K of global cooling
+H29   Sources
+A30   Targeted spraying bonus
+B30   1
+C30   fraction
+D30   100% is neutral. The study assume even spraying over the region. There is likely some benefit of targeted spraying.
+H30   Structural default (neutral; no targeting bonus).
+A31   Target global cooling
+B31   1
+C31   K
+H31   Structural default (target cooling 1 K).
+A32   Plume survival to cloud base (scenario)
+B32   0.3
+C32   fraction
+D32   Catch-all for every loss, including particles too small to become droplets. Assumption: same basis as the tab 5a survival factor (Frontiers plume review 2025; open research gap).	
+A33   Model
+B33   Efficiency (K per Tg/yr)
+C33   Tg/yr (model size basis)
+D33   Tons/yr (model basis)
+E33   Emitted size (nm)
+F33    Size factor (150/d)^3 x CCN ratio
+G33   Tg/yr at our basis
+H33   Tg/yr / survival
+I33   Tons/yr (our basis)
+A34   CESM2
+B34   0.236
+C34   =$B$31/B34/$B$30
+D34   =C34*10^6
+E34   =$B$16
+F34   =($B$20/E34)^3*D16/$D$20
+G34   =C34*F34
+H34   =G34/$B$32
+I34   =H34*10^6
+A35   CESM2-Ghosh
+B35   =-E13
+C35   =$B$31/B35/$B$30
+D35   =C35*10^6
+E35   =$B$17
+F35   =($B$20/E35)^3*D17/$D$20
+G35   =C35*F35
+H35   =G35/$B$32
+I35   =H35*10^6
+A36   E3SMv2
+B36   0.0372
+C36   =$B$31/B36/$B$30
+D36   =C36*10^6
+E36   =$B$18
+F36   =($B$20/E36)^3*D18/$D$20
+G36   =C36*F36
+H36   =G36/$B$32
+I36   =H36*10^6
+A37   UKESM1.0
+B37   0.00754
+C37   =$B$31/B37/$B$30
+D37   =C37*10^6
+E37   =$B$19
+F37   =($B$20/E37)^3*D19/$D$20
+G37   =C37*F37
+H37   =G37/$B$32
+I37   =H37*10^6
+A39   Note: Not accounting for direct aerosol forcing scales with salt mass, not droplets; significant above ~50 Tg/yr, dominant above ~200 Tg/yr.
+A40   Note on using these emission rates. Hirasawa et al. 2026 (J. Climate, Methods 2a) say their mass fluxes "are used to compare the MCB efficiency across models but should not be treated as estimates of the emission rates that would be required for MCB interventions in practice." The reason: each model emits idealized particles sized for that model (80-100 nm in CESM2 and E3SMv2, 172 nm in UKESM1), not what a real nozzle makes. How this tab bridges that: the size factor above converts each model's tonnes to our 150 nm particles on an equal-droplet basis, (150/d)^3 x (model CCN fraction / our 0.71), because only particles that become droplets brighten clouds (H. Hirasawa, pers. comm., Sep 2026; CCN fractions from Hirasawa et al. 2026 EGUsphere preprint, Table 1). Counting all particles instead, (150/d)^3 alone, made CESM2 and E3SMv2 about 5x more expensive. Limits: assumes all forcing is cloud forcing and both sizes last equally long; the salt's direct forcing (row 39) is not converted.
+A41   D. What a degree-year of cooling is worth (inputs; tabs 6b and 6c read these)
+A42   Global GDP
+B42   110
+C42   $ trillion
+G42   World GDP ~$110T (2025).
+A43   Damage: low (older IAM / Nordhaus-style)
+B43   0.6
+C43   % GDP per degC
+G43   DICE-2016R (Nordhaus 2017, w22933): 0.227% GDP per degC^2 ≈ 3.6% at 4C
+A44   Damage: central (statistical class; Burke et al. 2015 anchor)
+B44   3.3
+C44   % GDP per degC
+G44   Burke, Hsiang & Miguel 2015 (Nature 527:235): ~23% GDP/capita at ~3.7C (~6%/degC). 3.3%/degC is conservative within the statistical class (Kahn 2021 ~2.5%; Bilal & Kanzig 2024 12% peak). Replaces Kotz 2024, retracted Dec 2025.
+A45   Damage: high (Bilal-Kanzig 2024)
+B45   12
+C45   % GDP per degC
+G45   Bilal & Kanzig 2024 (w32450): 12% GDP per degC

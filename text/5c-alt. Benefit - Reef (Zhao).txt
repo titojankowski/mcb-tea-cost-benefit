@@ -1,0 +1,123 @@
+# 5c-alt. Benefit - Reef (Zhao)  (tab 13 of 18)
+A1    Alternative reef scenario: Zhao 2026 preprint
+A2    Input / step
+B2    Value
+C2    Source cell
+A3    Delivery rate (particles/s per W/m2)
+B3    =B9/B17
+D5    Sources
+A6    Station count
+B6    75
+C6    Zhao preprint
+D6    Zhao et al. 2026 preprint (doi:10.5194/egusphere-2026-1251), p.6: "75 source points" (EXP20).
+A7    Station spacing (km)
+B7    20
+C7    Zhao preprint
+D7    Zhao et al. 2026, p.6: source points "distributed at a fine spatial spacing of 20 km". 
+A8    Emission per station (particles/s)
+B8    1e+16
+C8    Zhao preprint
+D8    Zhao et al. 2026, p.6: "aerosol flux of the 1x10^16 particles per second... at each of 75 source points"
+A9    Total emission (particles/s)
+B9    =B6*B8
+A10   Spray footprint (km2)
+B10   =B6*B7^2
+A12   Event season length (days), Harrison's window
+B12   151
+C12   T14 report text
+D12   Harrison et al. 2019 (T14), p.39: summer window "from 1 December to 30 April" = 151 days.
+A13   Zhao's albedo increase (absolute)
+B13   =ROUND(0.51-0.48,3)
+C13   Zhao Fig. 8e: CTRL 0.48, EXP20 0.51; '+6.2%' is the relative label. 340 x 0.03 = 10.2 W/m2.
+D13   Zhao et al. 2026, Fig. 8e: CTRL 0.48 vs EXP20 0.51 albedo.
+A14   Cloud-top shortwave, 24-h average (W/m2)
+B14   340
+D14   Assumption (24-h mean cloud-top shortwave, GBR summer)
+A15   Forcing where it works (W/m2)
+B15   =B13*B14
+A16   Cloud availability
+B16   0.225
+C16   T14 D0.0676
+D16   Harrison et al. 2019 (T14), scenario D0.0676 basis
+A17   Forcing target (W/m2)
+B17   =B15*B16
+A19   Harrison SST response (°C per W/m2)
+B19   ='5a. Cooling Model - Local'!B25
+C19   live: tab 5a (T14 Fig 15)
+A20   Cooling (°C)
+B20   =B17*B19
+A23   One nozzle's output (particles/s)
+B23   ='1. Technology Description'!B8
+C23   live: tab 1
+A24   In-window fraction
+B24   ='1. Technology Description'!B9
+C24   live: tab 1
+A25   Nozzle array per vessel
+B25   =$B$8/(B23*B24)
+A26   Equipment availability
+B26   ='2. Cost Inputs'!B5
+C26   live: tab 2
+A27   Spray-time fraction
+B27   0.95
+D27   Assumption (spray uptime within events).
+A28   Per-vessel continuous-equivalent (particles/s)
+B28   =$B$8*B26*B27
+A29   Season particle count
+B29   =B17*B3*B12*86400
+A30   Per-vessel season particles
+B30   =B28*B12*86400
+A31   Vessels needed
+B31   =B29/B30
+A32   Fleet identity
+B32   =IF(ABS(B31*B30/B29-1)<0.001,"MATCH","MISMATCH")
+A34   Power per nozzle (W)
+B34   ='1. Technology Description'!B17
+C34   live: tab 1
+A35   Spray power per vessel (kW)
+B35   =B25*B34/1000
+A36   Charter rate ($/vessel/day)
+B36   ='5c. Benefit - Local - Reef'!B15
+C36   live: tab 5c
+A37   Weeks in the season
+B37   =B12/7
+A38   Temporary mounting & removal ($/vessel)
+B38   ='3b. Outputs - Ship Piggyback'!B5*2
+C38   live: tab 3b (same as tab 5c)
+A39   Season charter cost, fleet ($)
+B39   =B31*B12*B36
+A40   Mounting & removal, fleet ($)
+B40   =B31*B38
+A41   Spray-hours per vessel per event
+B41   =B12*24*B27*B26
+A42   Electricity price ($/kWh)
+B42   ='2. Cost Inputs'!D24
+C42   live: tab 2
+A43   Spray energy cost, fleet
+B43   =B31*B35*B41*B42
+A44   Technician cost ($/vessel-year)
+B44   ='3b. Outputs - Ship Piggyback'!B7
+C44   live: tab 3b
+A45   Technician cost, fleet
+B45   =B31*B44*((B12/7)/52)
+A46   Total season cost of chartering and running the fleet (incl. row 47)
+B46   =B39+B40+B43+B45+B47
+A47   Mounted spray-train capital, fleet ($)
+B47   =B31*B12*'2. Cost Inputs'!B58
+C47   live: tab 2
+A48   Harrison anchor forcing (W/m2)
+B48   ='5c. Benefit - Local - Reef'!B35
+C48   live: tab 5c
+A49   Harrison relief at anchor
+B49   ='5c. Benefit - Local - Reef'!B26
+C49   live: tab 5c
+A50   Value at risk ($)
+B50   ='5c. Benefit - Local - Reef'!B28
+C50   live: tab 5c
+A51   Relief (fraction of damage averted)
+B51   =B17/B48*B49
+A52   Damage averted ($)
+B52   =B51*B50
+A54   Implied price of 10^16 particles ($)
+B54   =B46/B29*10^16
+A55   ROI
+B55   =B52/B46

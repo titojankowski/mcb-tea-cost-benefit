@@ -1,0 +1,110 @@
+# 3c. Outputs - Fixed Platform  (tab 7 of 18)
+A1    Fixed Coastal Platform Scenario
+A2    Fixed platforms: stay put, run continuously, shore or renewable power, no propulsion fuel. Cable to shore not priced: beyond a few km it can rival platform capex (~$0.8-1.5M/km HVAC export, install +30-60%, 2025-26 market data).
+A3    Platform Assumptions
+B4    Value
+C4    Unit
+D4    Notes
+G4    Sources
+A5    Platform capital per unit
+B5    3000000
+C5    $/platform
+D5    Moored buoy / small jack-up / repurposed barge with mooring. Assumption: purpose-built marine structure, far above a $50k container slot.
+G5    Assumption: moored buoy / small jack-up / repurposed barge with mooring.
+A6    Technicians per platform
+B6    1
+C6    people
+D6    Largely automated; periodic maintenance from shore. Closer to the piggyback technician model than a 6-person crew.
+G6    Assumption: largely automated, periodic maintenance from shore.
+A7    Technician annual cost
+B7    180000
+C7    $/person
+D7    Loaded annual cost incl. boat transfers for maintenance trips.
+A8    Shore power price
+B8    0.15
+C8    $/kWh
+D8    Shore power, cheaper than marine diesel ($0.30/kWh). Set to 0.30 to model diesel gensets.
+G8    Assumption: shore-power price; set to 0.30 to model diesel gensets.
+A9    Siting + permitting per platform
+B9    250000
+C9    $/platform
+D9    New: environmental review, marine permits, consultation near a populated coast. Amortized as capital.
+G9    Assumption: environmental review, marine permits, consultation near a populated coast.
+A10   Mooring + station-keeping O&M
+B10   60000
+C10   $/platform/yr
+D10   New annual cost: mooring inspection, anti-fouling, station-keeping for a fixed marine structure.
+A12   Mission & Endurance
+A13   Spray time - moving (underway)
+B13   0
+C13   % of avail. time
+D13   Zero: fixed platform does not move
+G13   Structural zero: fixed platform does not move.
+A14   Spray time - on station
+B14   0.365296803652968
+C14   % of avail. time
+D14   % of available time spraying; platform is permanently on station
+G14   Assumption: platform permanently on station.
+A15   Transit time (no spray)
+B15   0
+C15   % of avail. time
+D15   Zero: fixed platform has no transit
+G15   Structural zero: no transit legs.
+A16   Operating days per year
+B16   =(B13+B14+B15)*365*'2. Cost Inputs'!$B$5
+C16   days
+D16   = (spray + transit) % of available time x 365 x equipment availability
+A17   Fuel & endurance
+D17   Shore-powered; no fuel endurance limit; crew access in suitable weather windows
+A19   Recomputed Levelized Cost
+B20   $/yr
+C20   $/tonne of aerosol
+D20   Notes
+A21   Nozzles & compression capex
+B21   ='2. Cost Inputs'!B13*'2. Cost Inputs'!D40+'2. Cost Inputs'!B14*'2. Cost Inputs'!D41
+A22   Seawater skid
+B22   ='2. Cost Inputs'!D42
+C22   Intake/filtration/UV skid, one per platform-edge (single platform)
+A23   Platform structure + siting
+B23   =B5+B9
+C23   Fixed offshore structure + permitting, single platform
+A24   Total purchased equipment
+B24   =B21+B22+B23
+A25   Total capex (contingency stack)
+B25   =B24*(1+'2. Cost Inputs'!B49+'2. Cost Inputs'!B50+'2. Cost Inputs'!B51+'2. Cost Inputs'!B52)
+A26   Capital recovery factor
+B26   =('2. Cost Inputs'!B7*(1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6)/((1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6-1)
+A27   Annualized capital
+B27   =B25*B26
+C27   =B27/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+A28   Energy (shore power)
+B28   ='2. Cost Inputs'!B24*B8*(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+C28   =B28/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+D28   Same kWh/tonne as main model, priced at shore power. No propulsion fuel: platform does not move.
+A29   Technician (replaces crew)
+B29   =B6*B7
+C29   =B29/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+D29   Automated platform, minimal staffing
+A30   Mooring + station-keeping O&M
+B30   =B10
+C30   =B30/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+A31   Maintenance & insurance
+B31   =B25*'2. Cost Inputs'!B35
+C31   =B31/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+D31   Same 7% of capex as main model
+A32   Total Annual Cost
+B32   =B27+B28+B29+B30+B31
+A33   Levelized Cost per Tonne
+C33   =B32/(($B$13+$B$14)*'2. Cost Inputs'!$B$15)
+A35   Fixed Platform vs Other Sitings
+B36   Value
+C36   Unit
+D36   Notes
+A37   Dedicated vessel: $/tonne of aerosol
+B37   ='3a. Outputs - Dedicated Vessel'!G5
+A38   Container ship: $/tonne of aerosol
+B38   ='3b. Outputs - Ship Piggyback'!C32
+A39   Fixed platform: $/tonne of aerosol
+B39   =C33
+A40   Cost relative to dedicated vessel
+B40   =B39/B37

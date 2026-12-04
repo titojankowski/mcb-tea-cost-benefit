@@ -1,0 +1,145 @@
+# 5c. Benefit - Local - Reef  (tab 12 of 18)
+A1    Local Benefits: Reef-Wide Brightening (Reef Cooling)
+A2    Reef-wide deployment on a chartered seasonal fleet: pay only for the bleaching season. Same-day cooling credit only, no persistence or fleet-mobility bonus. Harrison 2019 below as optimistic gut check.
+A3    Local on-target delivery factor
+B3    0.5
+C3    fraction
+D3    Fraction of sprayed cooling reaching target reef waters (rest drifts off). Same factor on tab 5d.
+G3    Assumption (same factor as 5d).
+A4    Our Calculation - Deployment and Cost (Chartered Fleet)
+A5    Input
+B5    Value
+C5    Unit
+D5    Source / basis
+G5    Sources
+A6    Reef area cooled
+B6    30000
+C6    km2
+D6    GBR shallow-reef area, ~3 million ha. Reef-wide domain per Harrison et al. 2019.
+G6    Harrison et al. 2019 (T14) reef-wide domain; GBR shallow-reef area ~3 million ha.
+A7    Marine heatwave duration
+B7    151
+C7    days
+D7    ≈ Harrison's Dec 1 - Apr 30 stress window (151 days ≈ 21.6 weeks). Matches the Zhao tab. Replaces the made-up 12 weeks.
+G7    Harrison et al. 2019 (T14), p.39: forcing "accumulated over the entire summer from 1 December to 30 April" (151 days = 21.6 weeks).
+A8    Peak per-cloud shortwave reduction
+B8    ='5a. Cooling Model - Local'!B19/'5a. Cooling Model - Local'!B16
+C8    fraction
+D8    Tab-5a nozzle physics. Per-cloud peak exceeds the reef-wide average under either accounting.
+A9    Event-average forcing, our accounting
+B9    ='5a. Cooling Model - Local'!B19*'5a. Cooling Model - Local'!B22
+C9    W/m2
+D9    Tab-5a peak x realization factor (daylight x seedable-cloud availability). Same-day credit only.
+A10   Bleaching-stress relief implied
+B10   =B26*(B9/B35)
+C10   fraction
+D10   Adopted Harrison relief scaled by dose ratio (our event-average forcing / Harrison anchor forcing). Assumes relief ~linear in dose; only modest extrapolation.
+A11   Coverage per tonne
+B11   ='5a. Cooling Model - Local'!B11
+C11   km2/tonne
+D11   Tab 5a area-per-tonne derivation.
+A12   Tonnes per heatwave
+B12   =(B6/'5a. Cooling Model - Local'!B11)*(B7/'5a. Cooling Model - Local'!B24)/$B$3
+C12   tonnes
+D12   Area / coverage per tonne x 3-day cycles over the heatwave / delivery factor. First-principles event tonnage.
+A13   Per-vessel output during event
+B13   ='3a. Outputs - Dedicated Vessel'!$B$22*(B7/365)
+C13   tonnes
+D13   Annual per-vessel-unit production (3a, 33% utilization) x event fraction. Vessel-unit = tab-2 layout (~5,780 nozzles).
+A14   Vessels required for the event
+B14   =B12/B13
+C14   vessels
+D14   Event tonnage / per-vessel event output.
+A15   Charter rate (bareboat: hull + crew)
+B15   ='2. Cost Inputs'!B56/7
+C15   $/vessel/day
+D15   Tab 2 B56 (weekly) / 7. Hull and crew only; mounted gear is row 22.
+A16   Season charter cost
+B16   =B14*B7*B15
+C16   $
+D16   Vessels x days x rate.
+A17   Temporary mounting & removal
+B17   =B14*'3b. Outputs - Ship Piggyback'!B5*2
+C17   $
+D17   Tab-3b containerized mounting per vessel, install + removal.
+A18   Vessel fuel
+B18   =B14*B7*('2. Cost Inputs'!B25+'2. Cost Inputs'!B26)*'2. Cost Inputs'!D25
+D18   Vessels x days x fuel usage (propulsion + hotel) x price
+A19   Seasonal operating (spray energy + technicians)
+B19   =B12*'2. Cost Inputs'!B24*'2. Cost Inputs'!D24+B14*'3b. Outputs - Ship Piggyback'!B7*(B7/365)
+C19   $
+D19   Spray energy + one technician per vessel for the season. Charter includes crew and hull.
+A20   Cost per heatwave (chartered, incl. row 22)
+B20   =SUM(B16:B19)+B22
+C20   $
+D20   Pay only for the season: bareboat charter + mounting + fuel + operating + the mounted spray train's capital share (row 22).
+A21   Cost per hectare
+B21   =B20/(B6*100)
+C21   $/ha
+D21   Linear in area; same $/ha at any scale.
+A22   Mounted spray-train capital (event share)
+B22   =B14*B7*'2. Cost Inputs'!B58
+C22   $
+D22   Vessels x days x tab 2 B58 (nozzles, compressors, skid, amortized per vessel-day). Included in row 20.
+A23   Reef ROI
+A24   Bleaching-stress relief, 2015/16 event
+B24   0.5
+C24   fraction
+D24   Harrison et al. 2019, modeled.
+G24   Harrison et al. 2019 (T14), p.57: "an average reduction in bleaching stress of ~50 percent in 2015/2016".
+A25   Bleaching-stress relief, 2016/17 event
+B25   0.65
+C25   fraction
+D25   Harrison et al. 2019, modeled.
+G25   Harrison et al. 2019 (T14), p.57: "~65 percent in 2016/2017"
+A26   Adopted relief (Harrison)
+B26   0.57
+C26   fraction
+D26   Average of the two events.
+A27   Reef total asset value
+B27   =B31*'2. Cost Inputs'!B8
+C27   $ billion (USD)
+D27   Deloitte Access Economics 2025 'At What Cost?': A$95B GBR valuation at 0.7 USD/AUD.
+A28   Value at risk in a severe bleaching event
+B28   =B27*10^9*B32
+C28   $
+D28   Reef asset value x ~20% at risk in a severe bleaching event. A$95B already blends present + future value; no further discounting.
+A29   Value protected
+B29   =B28*B10
+C29   $
+D29   Value at risk x implied relief.
+A30   ROI: value protected per dollar spent
+B30   =B29/B20
+C30   x
+D30   Per heatwave event, on the chartered-fleet cost. Same-day accounting.
+A31   GBR asset valuation (Deloitte Access Economics 2025)
+B31   95
+C31   A$ billion
+D31   Deloitte 'At What Cost?' 2025. Converted at tab 2 B8. Until 10/07 typed inside B27.
+A32   Share of reef value at risk in a severe bleaching event
+B32   0.2
+C32   fraction
+D32   Assumption (~20%). Until 10/07 typed inside B28.
+A33   Gut Check - Harrison et al. 2019 (Published Coupled Model)
+A34   Harrison 2019 coupled-model gut check. Credits two effects we exclude: multi-day persistence and a mobile fleet chasing susceptible clouds.
+A35   Event-average forcing achieved (Harrison)
+B35   22
+C35   W/m2
+D35   Coupled-model result: ~6.8% reef-wide dimming. RRAP conversion: 5 W/m2 ~ 1.5% reef-wide.
+A36   Deployment scope
+B36   Reef-wide fleet
+C36   -
+D36   Mobile fleet; vessels brighten clouds wherever conditions suit.
+A37   Dose ratio (ours / his)
+B37   =B9/B35
+C37   fraction
+D37   This-deployment forcing / Harrison anchor forcing.
+A38   Value protected if his assumptions held
+B38   =B28*B26
+C38   $
+D38   Value at risk x Harrison adopted relief.
+A39   ROI if his assumptions held
+B39   =B38/B20
+C39   x
+D39   Optimistic end of bracket; requires Harrison persistence + mobility assumptions, on the same chartered cost.
+A40   =CONCATENATE("Bracket: ",TEXT(B30,"0.0"),"x under our same-day accounting to ",TEXT(B39,"0.0"),"x if Harrison persistence and mobility assumptions hold - both priced on the chartered fleet.")

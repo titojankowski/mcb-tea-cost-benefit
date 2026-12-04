@@ -1,0 +1,108 @@
+# 1. Technology Description  (tab 3 of 18)
+A1    DRAFT - Technology Description
+A3    System Definition
+A4    A single effervescent nozzle: seawater + compressed air + power in, CCN aerosol out. TEA stops at particle production; climatology on subsequent tabs
+A6    Particle Production
+A7    Quantity
+B7    Value
+C7    Unit
+D7    Notes / Source
+E7    Sources
+A8    Particle output
+B8    1730000000000
+C8    particles/s
+D8    Harrison et al. 2025, Environ. Sci.: Atmos. 5, 1071-1080 (doi:10.1039/d5ea00073d, OA; RSC blocks automated download, get PDF via DOI): ~1.73e12 droplets/s per nozzle. Cross-checks from files held: CS-06 Final Report 2025, p.24: the 2020 sea trial made "an estimated 2.7 x 10^14 droplets per second" from a "100 nozzle fan driven array [that] matched that of a single nozzle characterised under laboratory conditions" (about 2.7e12 per nozzle); CS-06 p.1: current prototype "~10^15 s-1 sea salt aerosols using 320 kilowatts (kW) of energy" (about 1.6e12 per nozzle over 640 nozzles).
+E8    Harrison et al. 2025, Environ. Sci.: Atmos. 5, 1071-1080 (doi:10.1039/d5ea00073d).
+A9    CCN-production window fraction (30-1000 nm)
+B9    0.71
+D9    Harrison 2025 (doi:10.1039/d5ea00073d): CCN production rate = counts in the 30-1000 nm window (~71%). No separate activation cut (would double-count). Field target window is tighter, CS-06 Final Report 2025, p.12, Fig. 5 caption: "Green shading indicates a MCB target range of 30-800 nm dry diameter."
+E9    Harrison et al. 2025, Environ. Sci.: Atmos. 5, 1071-1080 (doi:10.1039/d5ea00073d).
+A10   Dry particle diameter
+B10   150
+C10   nm
+D10   One important note this model currently does not respond to changes in particle size. It calls all particles equivalent as long as they're within a certain range. Design value stays mass-weighted; mass sits in the large tail. Count mode is much smaller: CS-06 Final Report 2025, p.24: "mode dry aerosol diameter around 40 nm"; ERL 2025 (doi:10.1088/1748-9326/adccd7), p.6: sea-salt plume has "a notable peak at 47.03 nm average". Count-equivalent from the measured count + mass: ~143 nm. 
+E10   CS-06 Final Report 2025, p.24 + ERL 2025 p.6 (doi:10.1088/1748-9326/adccd7).
+A11   Particles per tonne of salt
+B11   =1000/B12
+C11   particles/tonne
+D11   Field count runs ~15% higher than the lab math (2020 GBR trial; Hernandez-Jaramillo 2025), so cooling cost may come out slightly high. Tab 5a pulls this cell.
+A12   Mass per dry particle
+B12   =PI()/6*(B10*10^-9)^3*2160
+C12   kg
+D12   Sphere volume x dry NaCl density 2160 kg/m3.
+A13   CCN-production output (30-1000 nm window)
+B13   =B8*B9*B12*86400*1000
+C13   g/day
+D13   per nozzle particle rate x window fraction x dry mass x time. Window output is the product (Harrison 2025); plume survival charged per-scenario on 5a/6a.
+A14   CCN-production output (30-1000 nm window)
+B14   =B13/1000000
+C14   tonne/day
+A16   Energy
+G16   Nozzle power scenario (selector)
+A17   Power
+B17   =CHOOSE($H$17,$H$18,$H$19)
+C17   W
+D17   Set by the scenario selector in H17 (1 = measured 512 W, 2 = CS-06 10x energy target 51.2 W). Harrison 2025 (doi:10.1039/d5ea00073d): nozzle power, ~98% air compression. Scale check from file held, CS-06 Final Report 2025, p.1: "The current prototype produces ~10^15 s-1 sea salt aerosols using 320 kilowatts (kW) of energy", about 0.32 W per 1e9 particles/s, i.e. ~550 W per nozzle at 1.73e12/s. Consistent with 512 W.
+E17   Harrison et al. 2025, Environ. Sci.: Atmos. 5, 1071-1080 (doi:10.1039/d5ea00073d); scale check vs CS-06 Final Report 2025, p.1
+G17   Selected scenario
+H17   1
+I17   enter 1 or 2
+A18   Energy per hour
+B18   =B17/1000
+C18   kWh
+G18   1: Harrison 2025 as measured
+H18   512
+I18   W
+A19   Energy per day
+B19   =B18*24
+C19   kWh
+G19   2: CS-06 10x energy target
+H19   51.2
+I19   W
+A20   Efficiency: energy per tonne of aerosol
+B20   =B19/B14
+C20   kWh/tonne
+D20   x power price = marginal $/tonne (~$9,100 at $0.30/kWh diesel). CS-06's ARIEL is roughly equal per-particle; CS-06 wants a further ~10x.
+G20   B17 reads the selection; tab 2 and every output tab read B17.
+A22   Water Handling
+A23   Seawater flow rate
+B23   0.41
+C23   mL/s
+D23   Harrison 2025 (doi:10.1039/d5ea00073d): ~1.73e12 droplets/s from 0.41 mL/s filtered seawater + 0.3 L/s air per nozzle. Field rigs run lower per nozzle: ERL 2025 (doi:10.1088/1748-9326/adccd7), p.2: "320 effervescent nozzles ... assembled into 5 manifold towers atomising a total of 68 ml s-1 of seawater" (about 0.21 mL/s each). Per-second value; next row converts to daily.
+E23   Harrison et al. 2025, Environ. Sci.: Atmos. 5, 1071-1080 (doi:10.1039/d5ea00073d); field config: ERL 2025, p.2. 
+A24   Seawater sprayed
+B24   =B23*86.4
+C24   L/day
+D24   0.41 mL/s x 86,400 = per-day volume, converted once here so downstream stays in day-units. Only ~3.5% is salt.
+A25   Seawater intensity
+B25   =B24/(B13/1000000)/1000
+C25   m3/tonne
+D25   Wet volume handled per dry tonne of CCN. Drives pumping/filtration/UV energy (x 0.6 kWh/m3 on Cost Inputs). Computed from the output of Harrison's 2025 nozzle.
+A26   Pumping + filtration + UV energy
+B26   0.6
+C26   kWh per m3 seawater
+D26   Electricity to lift, filter and UV-treat one cubic metre of seawater before atomizing. Assumption; until 10/07 this 0.6 was typed inside formulas on tab 2 (B28) and tab 3a (row 37, column AI).
+A27   Process Flow
+B29   Seawater\nintake
+B30   ↓
+B31   Filtration\n+ UV
+B32   ↓
+B33   Pressurize seawater
+B34   ↓
+B35   Compress air
+B36   ↓
+B37   Effervescent\nnozzle
+B38   ↓
+B39   Evaporation
+B40   ↓
+B41   Dry sea-salt\naerosol
+B43   ↓
+B44   Aerosol Delivery
+B45   ↓
+B46   Cloud Susceptibility
+B47   ↓
+B48   Cloud Radiative Effect
+B49   ↓
+B50   Surface Energy Budget Sensitivity
+B51   ↓
+B52   Cooling Conversion

@@ -30,6 +30,15 @@ Start on the `Overview` tab, then `Summary`: cost per tonne, benefit-cost by wha
 | 6b / 6c | Value per degree-year vs climate damage functions, for the dedicated vessel and piggyback cases. |
 | References | Every paper the inputs were pulled from. |
 
+## Reading the model as text
+
+GitHub can't show what changed inside an `.xlsx`, so every update also writes each tab to
+`text/` as a plain-text file: one line per filled cell, `A1  what was typed` (the formula for
+formula cells, the value for inputs and labels). Open a commit to see exactly which cells and
+formulas changed, or read the formulas in the browser without Excel. Computed results are left
+out on purpose; open the workbook for the numbers. Each commit message also lists the changed
+cells.
+
 ## Legend
 
 - Black text = formula

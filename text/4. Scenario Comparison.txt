@@ -1,0 +1,29 @@
+# 4. Scenario Comparison  (tab 9 of 18)
+A1    4. Scenario Comparison
+A2    All values pulled live from tabs 3a-3d (green fill); nothing is computed here. Sources for each number sit on its home tab.
+A4    Levelized cost per tonne of aerosol
+A5    Scenario
+B5    $/tonne
+C5    $/yr
+D5    vs dedicated (3a)
+E5    Note
+A6    3a. Dedicated vessel
+B6    ='3a. Outputs - Dedicated Vessel'!G5
+C6    ='3a. Outputs - Dedicated Vessel'!B13
+D6    anchor
+E6    Main model.
+A7    3b. Ship piggyback
+B7    ='3b. Outputs - Ship Piggyback'!C32
+C7    ='3b. Outputs - Ship Piggyback'!B31
+D7    ='3b. Outputs - Ship Piggyback'!B38
+E7    Rent deck slots; host vessel runs its route.
+A8    3c. Fixed platform
+B8    ='3c. Outputs - Fixed Platform'!C33
+C8    ='3c. Outputs - Fixed Platform'!B32
+D8    ='3c. Outputs - Fixed Platform'!B40
+E8    Moored buoy / jack-up; shore power.
+A9    3d. Stationary vessel
+B9    ='3d. Outputs - Stationary Vessel'!C26
+C9    ='3d. Outputs - Stationary Vessel'!B25
+D9    ='3d. Outputs - Stationary Vessel'!B33
+E9    Steam out and back once; holds station.

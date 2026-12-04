@@ -1,0 +1,200 @@
+# 2. Cost Inputs  (tab 4 of 18)
+A1    DRAFT - Cost Input Sheet
+A2    General Parameters
+B4    Value
+C4    Unit
+E4    Notes / Source
+F4    Sources
+A5    Equipment availability
+B5    0.9
+C5    fraction
+E5    Mechanical uptime of the system, accounting for repairs and maintenance downtime
+F5    Assumption (mechanical uptime target).
+A6    Project lifetime
+B6    15
+C6    years
+E6    Hardware life
+F6    Assumption (hardware life).
+A7    Discount rate
+B7    0.1
+E7    Cost of capital
+F7    Assumption (cost of capital).
+A8    Exchange rate, AUD to USD
+B8    0.7
+C8    USD per AUD
+E8    Used by tab 5c to convert the A$ reef valuation. Until 10/07 typed inside 5c B27.
+F8    Assumption (0.70 USD/AUD).
+A9    Equipment Sizing
+B10   Value
+C10   Unit
+E10   Notes / Source
+F10   Sources
+A11   Aerosol per nozzle per year
+B11   ='1. Technology Description'!B13*365*$B$5/1000000
+C11   tonnes/yr
+E11   g/day x 365 x equipment availability, to tonnes
+A12   Particle flux per vessel-unit
+B12   =B13*'1. Technology Description'!B8*'1. Technology Description'!B9
+C12   particles/s
+E12   Output now: nozzles x rate x window fraction. Shows 10^16/s at base (Latham et al. 2012, ~10^15-10^16/s per sprayer); it is no longer a requirement.
+A13   Nozzle count (per vessel-unit)
+B13   =B14*1000/'1. Technology Description'!B17
+C13   nozzles
+E13   Spray power (B14) / watts per nozzle (tab 1 B17). Until 10/07 this was 10^16/s / particles per nozzle, so a better nozzle meant the same count at lower power instead of more nozzles on the same plant.
+A14   Spray power per vessel-unit
+B14   4168.3627778230075
+C14   kW
+E14   The sizing lever since 10/07: the vessel is built around this power plant and carries as many nozzles as it can run (B13). 4,168 kW = 8,142 nozzles at Harrison's 512 W, so the base case is unchanged. At 51 W the same plant runs 81,400 nozzles: no one has checked that many booms and manifolds (127 ARIEL rigs) fit the modelled vessel, and the seawater intake would be 33 L/s. Same approach as the piggyback's 4.5 MW on tab 3b.
+F14   Model structure (power-sized vessel-unit, 10/07). Harrison 2025: 814 nozzles at 10^15/s need 417 kW; 10^16/s about 4.2 MW.
+A15   Annual production per vessel-unit (equipment basis)
+B15   =B13*B11
+C15   tonnes/yr
+E15   Nozzle count x aerosol per nozzle-year (equipment basis)
+A17   Operating Expenditure (annual)
+A18   1. Raw Materials
+B19   Amount
+C19   Unit
+D19   Cost/Unit
+E19   Notes / Source
+F19   Sources
+A20   Seawater
+B20   ='1. Technology Description'!B25*1000
+C20   L/tonne
+D20   0
+E20   Drawn from the sea
+F20   Structural: seawater drawn at sea, no purchase cost.
+A22   2. Process Energy
+B23   Amount
+C23   Unit
+D23   Cost/Unit
+A24   Energy (compression, atomizes wet seawater)
+B24   ='1. Technology Description'!B20
+C24   kWh/tonne
+D24   0.3
+E24   Power x 24h per nozzle / aerosol per nozzle.
+F24   Derived: tab-1 nozzle power (Harrison 2025) x 24 h x energy price assumption.
+A25   Vessel propulsion burn (underway)
+B25   16000
+C25   L/day
+D25   0.9
+E25   PSV cruise ~16.4 m3/day at 10 kn, 22.7 at 12 kn (UT 755L); Adland PSV average ~9.3 t/day.
+F25   Vessel spec sheets (websites, not downloaded): UT 755L PSV ~16.4 m3/day at 10 kn; Adland PSV average ~9.3 t/day. Links: https://horizonoffshoreservices.com/wp-content/uploads/2024/07/HOS269.pdf ; https://www.mdpi.com/2077-1312/13/4/686
+A26   Vessel hotel burn (at rest / on station)
+B26   2700
+C26   L/day
+D26   =D25
+E26   Hotel plus light station-keeping.
+A27   Fuel tank capacity
+B27   1000000
+C27   L
+A28   Seawater pumping + filtration + UV
+B28   ='1. Technology Description'!B25*'1. Technology Description'!B26
+C28   kWh/tonne
+D28   0.3
+E28   Lift, filter, UV-treat seawater before atomizing. Scales with wet volume (~87 m3 per dry tonne).
+F28   Assumption: scales with wet volume (~87 m3 per dry tonne).
+A29   3. Labor
+B30   Amount
+C30   Unit
+D30   Cost/Unit
+A31   Crew
+B31   6
+C31   crew
+D31   150000
+E31   6 crew per vessel x vessels (base scenario vessel count lives on tab 3a).
+F31   Assumption: 6 crew per vessel.
+A33   4. Fixed Operating Expenditure
+B34   Amount
+C34   Unit
+A35   Maintenance & insurance
+B35   0.07
+C35   of capex/yr
+E35   5% maintenance + 2% insurance
+F35   Assumption: 5% maintenance + 2% insurance of capital.
+A37   Capital Expenditure
+A38   5. Purchased Equipment
+B39   Amount
+C39   Unit
+D39   Cost/Unit
+E39   Notes / Source
+F39   Sources
+G39   Nozzle unit cost scenario (selector)
+A40   Nozzles & manifolds
+B40   =B13
+C40   nozzles
+D40   =CHOOSE($H$40,$H$41,$H$42,$H$43)
+E40   No published price for the SCU/ARIEL effervescent nozzle (searched Harrison 2025, CS-01/04/06/07, T14, ARIA proposal, Hernandez-Jaramillo thesis, 10/07). Bracket: CS-07 2025 p.31 'commercially proven nozzles ... ~$10 to ~$1000 each', marine 316 SS 'considerably more expensive'; CS-07 p.35 MeeFog manifolds 'about US$50 per nozzle, including nozzles, adapters, fittings, support frame'; CS-06 p.23 cartridge redesign 'significantly reducing costs'. Scenario 2 ($100) assumes the prototype nozzle unchanged, just made in volume. Compressors are priced separately (row 41). Installation (row 51) is 20% of equipment, so it scales with this price; a flat per-nozzle labour cost would be more honest at $10.
+F40   RRAP CS-07 Fogging Development Final Report 2025, p.31 and p.35 (MeeFog manifold US$50/nozzle); RRAP CS-06 Final Report 2025, p.23 (cartridge nozzle). No price for the ARIEL nozzle in any Harrison-group publication.
+G40   Selected scenario
+H40   2
+I40   enter 1, 2 or 3
+A41   Compression + generation
+B41   =B14
+C41   kW
+D41   1500
+E41   Used Ariel 200 hp CNG compressor package listed $180k ≈ $1,200/kW (Bakersfield yard listing). Link: https://inventory.freeoilfieldquote.com/product/ariel-jgq-2-3-200-hp-vfd-electric-drive-3-stage-cng-com
+F41   Market reference (website): used Ariel 200 hp CNG compressor package listed $180k, ~$1,200/kW (Bakersfield yard listing). Link: https://inventory.freeoilfieldquote.com/product/ariel-jgq-2-3-200-hp-vfd-electric-drive-3-stage-cng-com
+G41   1: $10, commodity nozzle at volume
+H41   10
+I41   $/nozzle
+A42   Seawater intake/filtration/UV
+B42   1
+C42   per vessel
+D42   25000
+E42   $25k marinized: pump + strainer + polish + UV + spares. Ballast-water systems cost $640k+ but treat ~1,000x our throughput (Transport Canada, Transactions on BWTS 2015).
+F42   Assumption ($25k marinized); ballast-water treatment systems ($640k+, Transport Canada 'Transactions on BWTS' 2015) as comparator at ~1,000x throughput. Link: https://www.tc.canada.ca/sites/default/files/migrated/transactions_for_bwts_on_the_great_lakes___transport_canada.pdf
+G42   2: $100, cartridge nozzle in a welded manifold, made in volume
+H42   100
+I42   $/nozzle
+A43   Vessel structure & integration
+B43   1
+C43   per vessel
+D43   =D44*0.25
+E43   Assumption: nothing published exists for installing a ~1,000-nozzle spray array. Set at 25% of vessel cost.
+G43   3: $1,000, installed research-grade nozzle
+H43   1000
+I43   $/nozzle
+A44   Vessel purchase
+B44   1
+C44   vessels
+D44   30000000
+E44   Newbuild 70-80 m PSV (Clarksons basis), sized for the ~3 MW spray plant. Platform = ~6-7 such vessels (sizing block below).
+F44   Market reference (website): newbuild 70-80 m PSV, Clarksons basis; sized for the ~3 MW spray plant. Link: https://www.rivieramm.com/news-content-hub/sticker-shock-price-of-psv-newbuildings-up-68-since-2016-79964
+G44   D40 reads the selection; every capex line reads D40. The 3a tornado runs $10 to $1,000 regardless of the selection.
+A45   Total purchased equipment
+B45   =B40*D40+B41*D41+B42*D42+B43*D43+B44*D44
+A47   6. Contingency & Indirect Capital
+E47   Notes / Source
+F47   Sources
+B48   Fraction
+A49   Engineering & supervision
+B49   0.2
+F49   Assumption (share of capital).
+A50   Installation & commissioning
+B50   0.15
+F50   Assumption (share of capital).
+A51   Marinization premium
+B51   0.2
+C51   =((D42*B42)+(D40*B40)+(D41*B41))*B51
+E51   Corrosion, classification, maintenance access; applied to equipment, not the vessel.
+F51   Assumption (marinization premium on equipment).
+A52   Process contingency
+B52   0.25
+F52   Assumption (process contingency).
+A53   Total capex
+B53   =B45*(1+B49+B50+B52)+C51
+A55   7. Charter Rate
+E55   Notes / Source
+A56   Bareboat charter rate, workboat class (hull + crew)
+B56   150000
+C56   $/vessel/week
+D56   Assumption, no market quote (moved from tab 5d). Hull and crew only; the spray gear is charged separately in B58. Until 10/07 this cell was total capex / 2000 per day, a kitted-vessel rate.
+E56   This is a rough estimate. Total capex divided by 2000. Wanted some way to be able to break the cost down for charter scenarios like the Reef scenario. Indendent to represent the hull, crew, and insurance.
+A57   Spray-train capex per vessel-unit (mounted gear, excl. hull)
+B57   =(B40*D40+B41*D41+B42*D42)*(1+B49+B50+B52)+C51
+C57   $
+D57   Nozzles + compressors/gensets + seawater skid, with the contingency stack and installation. What gets mounted on a chartered hull (5c, 5c-alt, 5d).
+A58   Spray-train capital charge per vessel-day
+B58   =B57*((B7*(1+B7)^B6)/((1+B7)^B6-1))/365
+C58   $/vessel/day
+D58   B57 x capital recovery factor (B6, B7) / 365. Charged per vessel-day of a chartered campaign.

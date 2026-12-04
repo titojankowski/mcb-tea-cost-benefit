@@ -1,0 +1,128 @@
+# Summary  (tab 2 of 18)
+A1    Summary: Cost and Benefit at a Glance
+A2    Every number on this tab is linked live to the tab named in the 'Tab' column (green text); nothing is calculated here. Benefit-cost = dollars of harm avoided per dollar spent: above 1.0x the cooling is worth more than it costs. Rows count different things over different periods (see 'What's counted'), so compare them with care and do not add them up.
+A4    A. Cost to make and spray particles (levelized, per tonne of aerosol)
+A5    Delivery
+B5    $ per tonne
+C5    vs dedicated
+D5    How it works
+I5    Tab
+A6    Dedicated vessel
+B6    ='4. Scenario Comparison'!B6
+C6    anchor
+D6    ='4. Scenario Comparison'!E6
+I6    3a, 4
+A7    Ship piggyback
+B7    ='4. Scenario Comparison'!B7
+C7    ='4. Scenario Comparison'!D7
+D7    ='4. Scenario Comparison'!E7
+I7    3b, 4
+A8    Fixed platform
+B8    ='4. Scenario Comparison'!B8
+C8    ='4. Scenario Comparison'!D8
+D8    ='4. Scenario Comparison'!E8
+I8    3c, 4
+A9    Stationary vessel
+B9    ='4. Scenario Comparison'!B9
+C9    ='4. Scenario Comparison'!D9
+D9    ='4. Scenario Comparison'!E9
+I9    3d, 4
+A10   ="All at "&TEXT('1. Technology Description'!B17,"0")&" W per nozzle (tab 1). Nozzle power is the biggest single driver of cost per tonne. Side by side on tab 4."
+A12   B. Is the cooling worth it? Benefit-cost, by what is being protected
+A13   What is protected
+B13   Delivery
+C13   Low
+D13   Central
+E13   High
+F13   What's counted
+G13   What the answer rests on
+H13   Tab
+I13   My read
+A14   Great Barrier Reef
+B14   Chartered fleet, one season
+C14   -
+D14   ='5c. Benefit - Local - Reef'!B30
+E14   ='5c. Benefit - Local - Reef'!B39
+F14   Reef value protected in one severe bleaching season (20% of the A$95B reef at risk) vs the cost of chartering and running the fleet that season. Central = our forcing accounting. High = if Harrison et al. 2019's persistence and mobility assumptions held.
+G14   ="How much brightening actually reaches the reef (tab 5a realization factor). Our dose is "&TEXT('5c. Benefit - Local - Reef'!B37,"0%")&" of Harrison's; relief scales with it linearly."
+H14   5c
+A15   Great Barrier Reef (Zhao 2026)
+B15   =TEXT('5c-alt. Benefit - Reef (Zhao)'!B31,"0")&"-vessel fleet, one season"
+C15   -
+D15   ='5c-alt. Benefit - Reef (Zhao)'!B55
+E15   -
+F15   Same reef value at risk as 5c, with the cooling taken from Zhao et al. 2026 (75 spray stations, +0.03 cloud albedo) instead of our nozzle physics.
+G15   A preprint, not yet peer reviewed. The albedo gain per station sets both the cooling and the fleet size.
+H15   5c-alt
+A16   City heat deaths
+B16   Chartered fleet, one heat season
+C16   -
+D16   ='5d. Benefit - Local - City'!B29
+E16   -
+F16   ="Heat deaths averted in one "&TEXT('5d. Benefit - Local - City'!B9,"0")&"-day extreme-heat season in a "&TEXT('5d. Benefit - Local - City'!B22,"#,##0")&"-person city ("&TEXT('5d. Benefit - Local - City'!B26,"0.0")&" deaths) at "&TEXT('5d. Benefit - Local - City'!B27,"$#,##0")&" per statistical life, vs that season's cost of "&TEXT('5d. Benefit - Local - City'!B18,"$#,##0")&"."
+G16   ="Baseline deaths ("&TEXT('5d. Benefit - Local - City'!B23,"0")&" per season), city size and the statistical-life value are assumptions; the answer is linear in each. For scale: urban passive cooling returns "&'5d. Benefit - Local - City'!B34&"x (Estrada et al. 2017)."
+H16   5d
+A17   Global, 1 K of cooling
+B17   Dedicated vessels, per year
+C17   ='6b. Benefit - Global - Vessel'!D32
+D17   ='6b. Benefit - Global - Vessel'!D31
+E17   ='6b. Benefit - Global - Vessel'!D30
+F17   ="Climate damage avoided by 1 K of global cooling for one year (central damage, "&TEXT('6b. Benefit - Global - Vessel'!B21,"0.0")&"% of world GDP per degree) vs a year of spraying. Low / Central / High = the UKESM1 / E3SMv2 / CESM2-Ghosh climate models."
+G17   ="Which climate model is right: cooling per tonne differs "&TEXT('6a. Cooling Model - Global'!B35/'6a. Cooling Model - Global'!B37,"0")&"x between them. Then which particles count as eligible (cutoff still being settled, tab 6a)."
+H17   6b
+A18   Global, 1 K of cooling
+B18   Container-ship piggyback, per year
+C18   ='6c. Benefit - Global Piggyback'!D41
+D18   ='6c. Benefit - Global Piggyback'!D40
+E18   ='6c. Benefit - Global Piggyback'!D39
+F18   Same as the row above, at the piggyback cost per tonne.
+G18   ="Same as above, plus fleet size: the central case needs "&TEXT('6c. Benefit - Global Piggyback'!C58,"#,##0")&" host ships, "&TEXT('6c. Benefit - Global Piggyback'!D58,"0")&"x the eligible container fleet (tab 6c, section D)."
+H18   6c
+A19   ="Damage estimate: the low or high damage function instead of central multiplies every global row by "&TEXT('6b. Benefit - Global - Vessel'!D20/'6b. Benefit - Global - Vessel'!D21,"0.00")&"x or "&TEXT('6b. Benefit - Global - Vessel'!D22/'6b. Benefit - Global - Vessel'!D21,"0.0")&"x (tab 6b, section B). The reef rows have one modeled case plus Harrison's bracket; the city row has one."
+A21   C. Cost to cool the planet 1 K for a year, by climate model ($ billions per year)
+A22   Climate model
+B22   Cooling per Tg/yr of salt (K)
+C22   Salt sprayed (Mt/yr)
+D22   Dedicated vessel
+E22   Ship piggyback
+F22   Fixed platform
+G22   Stationary vessel
+H22   Tab
+I22   What this model is
+A23   CESM2-Ghosh
+B23   ='6a. Cooling Model - Global'!B35
+C23   ='6a. Cooling Model - Global'!I35/10^6
+D23   ='6b. Benefit - Global - Vessel'!E11/10^9
+E23   ='6c. Benefit - Global Piggyback'!E19/10^9
+F23   ='4. Scenario Comparison'!B8*'6a. Cooling Model - Global'!I35/10^9
+G23   ='4. Scenario Comparison'!B9*'6a. Cooling Model - Global'!I35/10^9
+H23   6a, 6b, 6c
+I23   Most optimistic: CESM2 rescaled to Ghosh et al.'s salt-per-forcing (tab 6a, row 13).
+A24   CESM2
+B24   ='6a. Cooling Model - Global'!B34
+C24   ='6a. Cooling Model - Global'!I34/10^6
+D24   ='6b. Benefit - Global - Vessel'!E10/10^9
+E24   ='6c. Benefit - Global Piggyback'!E18/10^9
+F24   ='4. Scenario Comparison'!B8*'6a. Cooling Model - Global'!I34/10^9
+G24   ='4. Scenario Comparison'!B9*'6a. Cooling Model - Global'!I34/10^9
+H24   6a, 6b, 6c
+I24   Optimistic end of the Hirasawa et al. 2026 models.
+A25   E3SMv2
+B25   ='6a. Cooling Model - Global'!B36
+C25   ='6a. Cooling Model - Global'!I36/10^6
+D25   ='6b. Benefit - Global - Vessel'!E12/10^9
+E25   ='6c. Benefit - Global Piggyback'!E20/10^9
+F25   ='4. Scenario Comparison'!B8*'6a. Cooling Model - Global'!I36/10^9
+G25   ='4. Scenario Comparison'!B9*'6a. Cooling Model - Global'!I36/10^9
+H25   6a, 6b, 6c
+I25   Middle of the envelope.
+A26   UKESM1.0
+B26   ='6a. Cooling Model - Global'!B37
+C26   ='6a. Cooling Model - Global'!I37/10^6
+D26   ='6b. Benefit - Global - Vessel'!E13/10^9
+E26   ='6c. Benefit - Global Piggyback'!E21/10^9
+F26   ='4. Scenario Comparison'!B8*'6a. Cooling Model - Global'!I37/10^9
+G26   ='4. Scenario Comparison'!B9*'6a. Cooling Model - Global'!I37/10^9
+H26   6a, 6b, 6c
+I26   Pessimistic end. Emits 172 nm particles, closest to our 150 nm.
+A27   ="Salt sprayed = each model's dose for 1 K, restated at our "&TEXT('6a. Cooling Model - Global'!B20,"0")&" nm particles and divided by "&TEXT('6a. Cooling Model - Global'!B32,"0%")&" plume survival (tab 6a, section D). Cost = that tonnage x each delivery method's $ per tonne (section A); fixed platform and stationary vessel are computed here, and assume they can reach enough ocean. Compare: 1 K for a year is worth $"&TEXT('6b. Benefit - Global - Vessel'!D21,"#,##0")&"B of avoided climate damage at the central damage estimate (tab 6b)."

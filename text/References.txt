@@ -1,0 +1,76 @@
+# References  (tab 18 of 18)
+A1    References: academic publications cited in this workbook
+A2    Ref as cited
+B2    Full citation
+C2    Where used
+D2    DOI / link
+A3    Harrison et al. 2025
+B3    Harrison, L. P., Medcraft, C., & Harrison, D. P. (2025). Effervescent nozzle design to enable outdoor marine cloud brightening experimentation. Environmental Science: Atmospheres, 5(10), 1071-1080.
+C3    Tabs 1 (particle output, CCN window, particle size, power, energy per tonne), 2
+D3    https://doi.org/10.1039/d5ea00073d
+A4    Harrison et al. 2019 / T14
+B4    Harrison, D. P., Baird, M., Harrison, L., Utembe, S., Schofield, R., Escobar Correa, R., Mongin, M., & Rizwi, F. (2019). Environmental Modelling of Large Scale Solar Radiation Management. RRAP T14 Final Report (83 pp).
+C4    5a (local temperature sensitivity), 5c-alt (T14 scenarios, Fig 15)
+D4    https://gbrrestoration.org/wp-content/uploads/2020/09/T14-Environmental-Modelling-of-Large-Scale-SRM_v3.03-3.pdf
+A5    Zhao et al. 2026 (preprint)
+B5    Zhao, W., Huang, Y., Siems, S., & Harrison, D. (2026). Sensitivity of Marine Cloud Brightening over the Great Barrier Reef to Spatial Variability in Aerosol Forcing: A Case Study using convection-permitting model. EGUsphere preprint, discussion started 23 March 2026.
+C5    5c-alt (main cooling basis), 5c
+D5    https://doi.org/10.5194/egusphere-2026-1251
+A6    Hernandez-Jaramillo et al. 2025 (ERL)
+B6    Hernandez-Jaramillo, D. C., Harrison, L., Gunner, G., McGrath, A., Junkermann, W., Lieff, W., Hacker, J., Rosenfeld, D., Kelaher, B., & Harrison, D. P. (2025). First generation outdoor marine cloud brightening trial increases aerosol concentration at cloud base height. Environmental Research Letters, 20(5), 054065.
+C6    Tab 1 (particle size, particles per tonne, energy notes), 6a (plume to cloud base)
+D6    https://doi.org/10.1088/1748-9326/adccd7
+A7    Hernandez-Jaramillo et al. 2025a (plume review)
+B7    Hernandez-Jaramillo, D., Kelaher, B., & Harrison, D. (2025). A review of plume dispersion and measurement techniques applicable to marine cloud brightening. Frontiers in Marine Science, 12, 1450175.
+C7    5a (survival factor, activation diameter), 6a (plume survival)
+D7    https://doi.org/10.3389/fmars.2025.1450175
+A8    CS-01 2025 (RRAP report)
+B8    Harrison, D., Ristovski, Z., Ryan, R., Zhao, W., Sulo, J., Horchler, J., Huang, Y., Schofield, R., Deschaseaux, E., Harrison, L., Holloway, C., Braga, R., Rosenfeld, D., & Siems, S. (2025). Reef Restoration and Adaptation Program - GBR Atmospheric Survey (CS-01) Final Report 2025 (33 pp).
+C8    5a (cloud availability 0.2; p.11)
+D8    https://gbrrestoration.org/wp-content/uploads/2026/06/RRAP-CS-01_FINAL-REPORT-2025.pdf
+A9    CS-06 2025 (RRAP report)
+B9    Harrison, D. P., Ristovski, Z., Rosenfeld, D., Holloway, C., Cleary, M., Kourmatzis, A., Harrison, L., Braga, R. C., Medcraft, C., Hernandez-Jaramillo, D. C., et al. (2025). Reef Restoration and Adaptation Program - Cloud and Sky Brightening Development (CS-06) Final Report 2025 (56 pp).
+C9    Tab 1 (particle size, power), 5a (survival, mixing depth, background droplets p.34, droplet enhancement), 3a
+D9    https://gbrrestoration.org/wp-content/uploads/2026/06/RRAP-CS-06_FINAL-REPORT-2025.pdf
+A10   Latham et al. 2012
+B10   Latham, J., Bower, K., Choularton, T., Coe, H., Connolly, P., Cooper, G., Craft, T., Foster, J., Gadian, A., et al. (2012). Marine cloud brightening. Philosophical Transactions of the Royal Society A, 370, 4217-4262.
+C10   Tab 2 (required flux), foundational MCB concept
+D10   https://doi.org/10.1098/rsta.2012.0086
+A11   Hirasawa et al. 2026
+B11   Hirasawa, H., Henry, M., Mason, E., Rasch, P. J., Doherty, S. J., & Wood, R. (2026). Forcing Susceptibility and Climate Sensitivity to Midlatitude Marine Cloud Brightening. Journal of Climate, 39(2), 769-784.
+C11   6a (section A regional efficiencies, model emission sizes)
+D11   https://doi.org/10.1175/JCLI-D-25-0337.1
+A12   Estrada et al. 2017
+B12   Estrada, F., Botzen, W. J. W., & Tol, R. S. J. (2017). A global economic assessment of city policies to reduce climate change impacts. Nature Climate Change, 7, 403-406.
+C12   5d (urban passive cooling benefit-cost)
+D12   https://doi.org/10.1038/nclimate3301
+A13   Burke et al. 2015
+B13   Burke, M., Hsiang, S. M., & Miguel, E. (2015). Global non-linear effect of temperature on economic production. Nature, 527, 235-239.
+C13   6b, 6c (value of a degree of cooling, central damage estimate)
+D13   https://doi.org/10.1038/nature15725
+A14   Hirasawa et al. 2026 (preprint)
+B14   Hirasawa, H., von Salzen, K., Henry, M., Smith, J., Bender, F. A.-M., Wang, C., Doherty, S., Wood, R., Rasch, P. J., and Haywood, J. (2026). On the Range of Marine Cloud Brightening Radiative Forcing across Earth System Models. EGUsphere preprint.
+C14   6a (model CCN fractions; CESM2-Ghosh scaling)
+D14   https://doi.org/10.5194/egusphere-2026-5460
+A15   Supporting files (not directly cited)
+A16   ARIA proposal 2025
+B16   Harrison, D. P. et al. (2025). Marine Cloud Brightening in a complex world - moving beyond the Twomey effect. Proposal to the Advanced Research + Invention Agency: Exploring Climate Cooling Programme. Southern Cross University.
+C16   Corroborates tab-1 nozzle specs (640 nozzles, ~10^15/s)
+D16   https://doi.org/10.25918/misc.469
+A17   PhD thesis 2024
+B17   Hernandez Jaramillo, D. C. (2024). Characterisation and dispersion of particle emissions for marine cloud brightening over the Great Barrier Reef. PhD thesis, Southern Cross University.
+C17   Background on sprayer generations and plume measurements
+D17   https://doi.org/10.25918/thesis.426
+A18   Non-academic sources (websites, not downloaded)
+A19   Nozzle price listing
+B19   Alibaba product listing for effervescent nozzle hardware.
+C19   Tab 2 (nozzle price)
+D19   https://www.alibaba.com/product-detail/Two-fluid-Nozzle-Fuel-Burner-Gas_1601145712214.html
+A20   Vessel charter / ship sizing
+B20   Charter-market and vessel-spec websites used for ship sizing and charter rates.
+C20   Tab 2, 3a-3d
+D20   https://horizonoffshoreservices.com/wp-content/uploads/2024/07/HOS269.pdf ; https://www.rivieramm.com/news-content-hub/sticker-shock-price-of-psv-newbuildings-up-68-since-2016-79964
+A21   World Bank Cool Cities primer
+B21   World Bank (2020). Cool Cities: Reducing Urban Heat. Primer / report.
+C21   5d (urban passive cooling benefit-cost)
+D21   https://openknowledge.worldbank.org/handle/10986/34218

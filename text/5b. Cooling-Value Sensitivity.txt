@@ -1,0 +1,181 @@
+# 5b. Cooling-Value Sensitivity  (tab 11 of 18)
+A1    Cooling-Value Sensitivity: Cost per Unit of Cooling
+A2    One-way sensitivity of cost per degC-ha-day to model and cost drivers.
+A3    Sensitivity: what Moves the Cost per Unit Cooling
+A4    One-way sensitivity of cost per degC-ha-day. Model drivers scale cooling directly (the 3a tornado can't see them); cost drivers pull live from 3a. Survival is the dominant, softest bar. Particle size fixed at 150 nm.
+A5    Driver
+B5    Downside input
+C5    Base
+D5    Upside input
+E5    at downside ($)
+F5    at base ($)
+G5    at upside ($)
+H5    Swing ($)
+I5    Sources
+J5    spacer (hidden)
+K5    cost-reducing span
+L5    cost-raising span
+M5    max (label helper)
+N5    tail (hidden)
+A6    Model: Marine cloud albedo
+B6    0.3
+C6    ='5a. Cooling Model - Local'!$B$17
+D6    0.6
+E6    ='5a. Cooling Model - Local'!$B$34*(('5a. Cooling Model - Local'!$B$17*(1-'5a. Cooling Model - Local'!$B$17))/(B6*(1-B6)))
+F6    ='5a. Cooling Model - Local'!$B$34
+G6    ='5a. Cooling Model - Local'!$B$34*(('5a. Cooling Model - Local'!$B$17*(1-'5a. Cooling Model - Local'!$B$17))/(D6*(1-D6)))
+H6    =MAX(E6,F6,G6)-MIN(E6,F6,G6)
+I6    Sensitivity bounds around the tab 5a base cloud albedo; see tab 5a Sources.
+J6    =MIN(E6,F6,G6)
+K6    =MAX(0,F6-MIN(E6,G6))
+L6    =MAX(0,MAX(E6,G6)-F6)
+M6    =J6+K6+L6
+N6    =20-MAX(E6:G6)
+A7    Cost: Energy price
+B7    ='3a. Outputs - Dedicated Vessel'!B58
+C7    ='2. Cost Inputs'!D24
+D7    ='3a. Outputs - Dedicated Vessel'!D58
+E7    =MAX('3a. Outputs - Dedicated Vessel'!AJ67,'3a. Outputs - Dedicated Vessel'!AJ68)/'5a. Cooling Model - Local'!$B$33
+F7    ='5a. Cooling Model - Local'!$B$34
+G7    =MIN('3a. Outputs - Dedicated Vessel'!AJ67,'3a. Outputs - Dedicated Vessel'!AJ68)/'5a. Cooling Model - Local'!$B$33
+H7    =MAX(E7,F7,G7)-MIN(E7,F7,G7)
+J7    =MIN(E7,F7,G7)
+K7    =MAX(0,F7-MIN(E7,G7))
+L7    =MAX(0,MAX(E7,G7)-F7)
+M7    =J7+K7+L7
+N7    =20-MAX(E7:G7)
+A8    Cost: Vessel cost
+B8    ='3a. Outputs - Dedicated Vessel'!B55
+C8    ='2. Cost Inputs'!D43
+D8    ='3a. Outputs - Dedicated Vessel'!D55
+E8    =MAX('3a. Outputs - Dedicated Vessel'!AJ61,'3a. Outputs - Dedicated Vessel'!AJ62)/'5a. Cooling Model - Local'!$B$33
+F8    ='5a. Cooling Model - Local'!$B$34
+G8    =MIN('3a. Outputs - Dedicated Vessel'!AJ61,'3a. Outputs - Dedicated Vessel'!AJ62)/'5a. Cooling Model - Local'!$B$33
+H8    =MAX(E8,F8,G8)-MIN(E8,F8,G8)
+J8    =MIN(E8,F8,G8)
+K8    =MAX(0,F8-MIN(E8,G8))
+L8    =MAX(0,MAX(E8,G8)-F8)
+M8    =J8+K8+L8
+N8    =20-MAX(E8:G8)
+A9    Cost: Nozzle unit cost
+B9    ='3a. Outputs - Dedicated Vessel'!B54
+C9    ='2. Cost Inputs'!D40
+D9    ='3a. Outputs - Dedicated Vessel'!D54
+E9    =MAX('3a. Outputs - Dedicated Vessel'!AJ59,'3a. Outputs - Dedicated Vessel'!AJ60)/'5a. Cooling Model - Local'!$B$33
+F9    ='5a. Cooling Model - Local'!$B$34
+G9    =MIN('3a. Outputs - Dedicated Vessel'!AJ59,'3a. Outputs - Dedicated Vessel'!AJ60)/'5a. Cooling Model - Local'!$B$33
+H9    =MAX(E9,F9,G9)-MIN(E9,F9,G9)
+J9    =MIN(E9,F9,G9)
+K9    =MAX(0,F9-MIN(E9,G9))
+L9    =MAX(0,MAX(E9,G9)-F9)
+M9    =J9+K9+L9
+N9    =20-MAX(E9:G9)
+A10   Cost: Annual utilization
+B10   ='3a. Outputs - Dedicated Vessel'!B53
+C10   =('3a. Outputs - Dedicated Vessel'!$B$18+'3a. Outputs - Dedicated Vessel'!$B$19)*'2. Cost Inputs'!$B$5
+D10   ='3a. Outputs - Dedicated Vessel'!D53
+E10   =MAX('3a. Outputs - Dedicated Vessel'!AJ57,'3a. Outputs - Dedicated Vessel'!AJ58)/'5a. Cooling Model - Local'!$B$33
+F10   ='5a. Cooling Model - Local'!$B$34
+G10   =MIN('3a. Outputs - Dedicated Vessel'!AJ57,'3a. Outputs - Dedicated Vessel'!AJ58)/'5a. Cooling Model - Local'!$B$33
+H10   =MAX(E10,F10,G10)-MIN(E10,F10,G10)
+J10   =MIN(E10,F10,G10)
+K10   =MAX(0,F10-MIN(E10,G10))
+L10   =MAX(0,MAX(E10,G10)-F10)
+M10   =J10+K10+L10
+N10   =20-MAX(E10:G10)
+A11   Cost: Crew cost
+B11   ='3a. Outputs - Dedicated Vessel'!B52
+C11   ='2. Cost Inputs'!D31
+D11   ='3a. Outputs - Dedicated Vessel'!D52
+E11   =MAX('3a. Outputs - Dedicated Vessel'!AJ55,'3a. Outputs - Dedicated Vessel'!AJ56)/'5a. Cooling Model - Local'!$B$33
+F11   ='5a. Cooling Model - Local'!$B$34
+G11   =MIN('3a. Outputs - Dedicated Vessel'!AJ55,'3a. Outputs - Dedicated Vessel'!AJ56)/'5a. Cooling Model - Local'!$B$33
+H11   =MAX(E11,F11,G11)-MIN(E11,F11,G11)
+J11   =MIN(E11,F11,G11)
+K11   =MAX(0,F11-MIN(E11,G11))
+L11   =MAX(0,MAX(E11,G11)-F11)
+M11   =J11+K11+L11
+N11   =20-MAX(E11:G11)
+A12   Model: Cloud-top shortwave
+B12   400
+C12   ='5a. Cooling Model - Local'!$B$16
+D12   550
+E12   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$16/B12)
+F12   ='5a. Cooling Model - Local'!$B$34
+G12   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$16/D12)
+H12   =MAX(E12,F12,G12)-MIN(E12,F12,G12)
+I12   Sensitivity bounds around the tab 5a base cloud-top shortwave; see tab 5a Sources.
+J12   =MIN(E12,F12,G12)
+K12   =MAX(0,F12-MIN(E12,G12))
+L12   =MAX(0,MAX(E12,G12)-F12)
+M12   =J12+K12+L12
+N12   =20-MAX(E12:G12)
+A13   Model: Droplet-number enhancement
+B13   2
+C13   ='5a. Cooling Model - Local'!$B$18
+D13   4
+E13   ='5a. Cooling Model - Local'!$B$34*(LN('5a. Cooling Model - Local'!$B$18)/LN(B13))
+F13   ='5a. Cooling Model - Local'!$B$34
+G13   ='5a. Cooling Model - Local'!$B$34*(LN('5a. Cooling Model - Local'!$B$18)/LN(D13))
+H13   =MAX(E13,F13,G13)-MIN(E13,F13,G13)
+J13   =MIN(E13,F13,G13)
+K13   =MAX(0,F13-MIN(E13,G13))
+L13   =MAX(0,MAX(E13,G13)-F13)
+M13   =J13+K13+L13
+N13   =20-MAX(E13:G13)
+A14   Model: Aerosol lifetime
+B14   2
+C14   ='5a. Cooling Model - Local'!$B$24
+D14   4
+E14   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$24/B14)
+F14   ='5a. Cooling Model - Local'!$B$34
+G14   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$24/D14)
+H14   =MAX(E14,F14,G14)-MIN(E14,F14,G14)
+J14   =MIN(E14,F14,G14)
+K14   =MAX(0,F14-MIN(E14,G14))
+L14   =MAX(0,MAX(E14,G14)-F14)
+M14   =J14+K14+L14
+N14   =20-MAX(E14:G14)
+A15   Model: Temperature sensitivity
+B15   0.015
+C15   ='5a. Cooling Model - Local'!$B$25
+D15   0.032
+E15   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$25/B15)
+F15   ='5a. Cooling Model - Local'!$B$34
+G15   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$25/D15)
+H15   =MAX(E15,F15,G15)-MIN(E15,F15,G15)
+J15   =MIN(E15,F15,G15)
+K15   =MAX(0,F15-MIN(E15,G15))
+L15   =MAX(0,MAX(E15,G15)-F15)
+M15   =J15+K15+L15
+N15   =20-MAX(E15:G15)
+A16   Model: Cooling realization factor
+B16   =0.5*C16
+C16   ='5a. Cooling Model - Local'!$B$22
+D16   =2*C16
+E16   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$22/B16)
+F16   ='5a. Cooling Model - Local'!$B$34
+G16   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$22/D16)
+H16   =MAX(E16,F16,G16)-MIN(E16,F16,G16)
+J16   =MIN(E16,F16,G16)
+K16   =MAX(0,F16-MIN(E16,G16))
+L16   =MAX(0,MAX(E16,G16)-F16)
+M16   =J16+K16+L16
+N16   =20-MAX(E16:G16)
+A17   Model: Survival factor
+B17   0.1
+C17   ='5a. Cooling Model - Local'!$B$5
+D17   0.5
+E17   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$5/B17)
+F17   ='5a. Cooling Model - Local'!$B$34
+G17   ='5a. Cooling Model - Local'!$B$34*('5a. Cooling Model - Local'!$B$5/D17)
+H17   =MAX(E17,F17,G17)-MIN(E17,F17,G17)
+J17   =MIN(E17,F17,G17)
+K17   =MAX(0,F17-MIN(E17,G17))
+L17   =MAX(0,MAX(E17,G17)-F17)
+M17   =J17+K17+L17
+N17   =20-MAX(E17:G17)
+A18   Model: W/m2 brightening
+B18   =C18*0.5
+C18   ='5a. Cooling Model - Local'!B19
+D18   =C18*2

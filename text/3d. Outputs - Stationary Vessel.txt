@@ -1,0 +1,90 @@
+# 3d. Outputs - Stationary Vessel  (tab 8 of 18)
+A1    Stationary Vessel Scenario
+A2    Transit to position, then hold station. Fuel = hotel burn all days + propulsion on transit days.
+A3    Mission & Endurance
+G3    Sources
+A4    Spray time - moving (underway)
+B4    0
+C4    % of avail. time
+D4    Zero: this vessel does not spray while underway
+G4    Structural zero: does not spray while underway.
+A5    Spray time - on station
+B5    0.365296803652968
+C5    % of avail. time
+D5    Spraying while holding station
+G5    Assumption: sprays while holding station.
+A6    Transit time (no spray)
+B6    0.0121765601217656
+C6    % of avail. time
+D6    Steam out and back; one round trip per year
+G6    Assumption: steam out and back, one round trip per year.
+A7    Operating days per year
+B7    =(B4+B5+B6)*365*'2. Cost Inputs'!$B$5
+C7    days
+D7    = (spray + transit) % of available time x 365 x equipment availability
+A8    Effective production
+B8    =(B4+B5)*'2. Cost Inputs'!$B$15
+C8    tonnes/yr
+D8    = spray % x equipment-basis annual production (availability already applied)
+A9    Endurance per tank (on station)
+B9    ='3a. Outputs - Dedicated Vessel'!$B$26*'2. Cost Inputs'!B27/'2. Cost Inputs'!B26
+C9    days
+D9    90% of tank at hotel burn only - about 11 months on station
+A10   Missions per year (tank-limited)
+B10   =ROUNDUP(B7/B9,0)
+C10   missions
+D10   Returns to port to refuel this many times
+A11   Hotel fuel per year
+B11   =B7*'2. Cost Inputs'!B26
+C11   L/yr
+D11   = operating days x hotel burn
+A12   Transit fuel per year
+B12   =(B4+B6)*365*'2. Cost Inputs'!$B$5*'2. Cost Inputs'!B25
+C12   L/yr
+D12   = (spray-moving + transit) % x 365 x availability x underway burn
+A15   Recomputed Levelized Cost
+B16   $/yr
+C16   $/tonne of aerosol
+D16   Notes
+A17   Capital recovery factor
+B17   =('2. Cost Inputs'!B7*(1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6)/((1+'2. Cost Inputs'!B7)^'2. Cost Inputs'!B6-1)
+A18   Annualized capital
+B18   ='2. Cost Inputs'!B53*B17
+C18   =B18/$B$8
+A19   Energy (spray)
+B19   ='2. Cost Inputs'!B24*'2. Cost Inputs'!D24*$B$8
+C19   =B19/$B$8
+A20   Seawater pumping + filtration
+B20   ='2. Cost Inputs'!B28*'2. Cost Inputs'!D28*$B$8
+C20   =B20/$B$8
+A21   Seawater feedstock
+B21   ='2. Cost Inputs'!B20*'2. Cost Inputs'!D20*$B$8
+C21   =B21/$B$8
+A22   Crew
+B22   ='2. Cost Inputs'!B31*'2. Cost Inputs'!D31
+C22   =B22/$B$8
+A23   Maintenance & insurance
+B23   ='2. Cost Inputs'!B53*'2. Cost Inputs'!B35
+C23   =B23/$B$8
+A24   Vessel energy (hotel + transit)
+B24   =(B11+B12)*'2. Cost Inputs'!D26
+C24   =B24/$B$8
+D24   (operating days x hotel burn + moving days x underway burn) x diesel price
+A25   Total Annual Cost
+B25   =SUM(B18:B24)
+A26   Levelized Cost per Tonne
+C26   =B25/$B$8
+A28   Stationary vs Moving Vessel
+B29   Value
+C29   Unit
+D29   Notes
+A30   Moving vessel: $/tonne of aerosol (tab 3a)
+B30   ='3a. Outputs - Dedicated Vessel'!G5
+C30   From main model
+A31   Stationary vessel: $/tonne of aerosol
+B31   =C26
+A32   Saving vs moving vessel
+B32   =B30-B31
+C32   $/tonne
+A33   Cost relative to moving vessel
+B33   =B31/B30

@@ -1,0 +1,140 @@
+# 6c. Benefit - Global Piggyback  (tab 17 of 18)
+A1    Global Cooling via Container-Ship Piggyback: Cost and Benefit-Cost
+A2    One cost basis here: the container-ship piggyback from tab 3b, read directly the way 6b reads 3a. Tonnage from 6a. Every input traces to tabs 1, 2 and 3b.
+A4    A. Cost to cool the planet (container-ship piggyback)
+A5    Target global cooling
+B5    ='6a. Cooling Model - Global'!B31
+C5    K
+A6    Cost per tonne (container-ship piggyback, tab 3b)
+B6    ='3b. Outputs - Ship Piggyback'!C32
+C6    $/tonne
+D6    Reads tab 3b directly. Until 10/07 this section costed its own optimistic case (0.1x power, best-case prices, 43% utilization).
+A17   Model
+B17   Efficiency (K per Tg/yr)
+C17   Tg/yr (150 nm basis)
+D17   Tons/yr (150 nm, post-survival)
+E17   $/yr
+A18   CESM2
+B18   ='6a. Cooling Model - Global'!B34
+C18   ='6a. Cooling Model - Global'!G34
+D18   ='6a. Cooling Model - Global'!I34
+E18   =D18*$B$6
+A19   CESM2-Ghosh
+B19   ='6a. Cooling Model - Global'!B35
+C19   ='6a. Cooling Model - Global'!G35
+D19   ='6a. Cooling Model - Global'!I35
+E19   =D19*$B$6
+A20   E3SMv2
+B20   ='6a. Cooling Model - Global'!B36
+C20   ='6a. Cooling Model - Global'!G36
+D20   ='6a. Cooling Model - Global'!I36
+E20   =D20*$B$6
+A21   UKESM1.0
+B21   ='6a. Cooling Model - Global'!B37
+C21   ='6a. Cooling Model - Global'!G37
+D21   ='6a. Cooling Model - Global'!I37
+E21   =D21*$B$6
+A23   B. What a degree-year of cooling is worth
+A24   Damage-function lookup: do not reinvent, look up damage per degree and multiply. Low/central/high band: the three anchors are different kinds of quantity, so read the band as scenario spread, not a confidence interval. Break-even depends on the cost scenario.
+A25   Global GDP
+B25   ='6a. Cooling Model - Global'!$B$42
+C25   $ trillion
+E25   Pulled from tab 6a (B42).
+A26   Target global cooling (from A above)
+B26   =B5
+C26   K
+A28   Damage estimate
+B28   % GDP per degC
+C28   $B/degC-yr
+D28   Value of target cooling ($B/yr)
+E28   Source
+A29   Low (older IAM / Nordhaus-style)
+B29   ='6a. Cooling Model - Global'!$B$43
+C29   =B25*1000*B29/100
+D29   =C29*B26
+E29   Pulled from tab 6a (B43); source there.
+A30   Central (statistical class; Burke et al. 2015 anchor)
+B30   ='6a. Cooling Model - Global'!$B$44
+C30   =B25*1000*B30/100
+D30   =C30*B26
+E30   Pulled from tab 6a (B44); source there.
+A31   High (Bilal-Kanzig 2024)
+B31   ='6a. Cooling Model - Global'!$B$45
+C31   =B25*1000*B31/100
+D31   =C31*B26
+E31   Pulled from tab 6a (B45); source there.
+A32   All values $B/yr: global GDP ($110T) x damage %/degC. One degree-year ≈ $700B low, $3,600B central, $13,000B high. Central = Burke 2015 at 3.3%/degC (post-Kotz retraction).
+A34   C. Benefit-cost ratio
+A35   Value of the cooling (section B, central damage estimate) divided by its cost (section A).
+A37   Cost case (model)
+B37   Cost ($B/yr)
+C37   Value ($B/yr, central damage)
+D37   Benefit-cost ratio
+A38   CESM2 (optimistic)
+B38   =E18
+C38   =$D$30*10^9
+D38   =C38/B38
+A39   CESM2-Ghosh (most optimistic)
+B39   =E19
+C39   =$D$30*10^9
+D39   =C39/B39
+A40   E3SMv2 (central)
+B40   =E20
+C40   =$D$30*10^9
+D40   =C40/B40
+A41   UKESM1 (pessimistic, our size)
+B41   =E21
+C41   =$D$30*10^9
+D41   =C41/B41
+A42   ="Benefit-cost at the piggyback cost from tab 3b ("&TEXT($B$6,"$#,##0")&"/t). Dedicated-vessel case is 6b; fleet numbers in section D."
+A44   D. Fleet scale and power sensitivity
+A45   Piggyback-only question: how many ships, and what is the nozzle power draw worth?
+A47   Per-ship aerosol output (tab 3b host-ship train)
+B47   ='3b. Outputs - Ship Piggyback'!B43
+C47   t/yr
+D47   Pulled from tab 3b (B43): the train sized to the ship's own 4.5 MW. Until 10/07 this assumed 2 MW from the host while 3b priced a 4.2 MW train.
+A48   Annual fuel for own generation (t)
+B48   ='3b. Outputs - Ship Piggyback'!B41*24*'3b. Outputs - Ship Piggyback'!B16*B50/1000
+C48   t/yr
+A49   Own gensets burn ~200 g fuel/kWh (B50); the fuel is already priced inside the tab-2 energy rate. This row is for bunkering logistics only.
+A50   Generator fuel rate
+B50   0.2
+C50   kg per kWh
+D50   Until 10/07 typed inside B48.
+A51   Fleet reference
+A52   Fully cellular container ships (Alphaliner, Apr 2026)
+B52   6706
+C52   ships
+A53   Sources: Alphaliner Apr 2026 (6,706 container ships); MDS Transmodal Apr 2025 via UNCTAD RMT 2025 (6,033); Alphaliner Monthly Monitor Jul 2024 size table (954 of 6,206 ships under 1,000 TEU).
+A54   Eligible host ships (1,000 TEU and up)
+B54   =ROUND(B52*D54,0)
+C54   ships
+D54   0.85
+E54   D54 = share of the fleet of 1,000 TEU and up, 85% by count (Alphaliner Jul 2024). A 4.5 MW own-generation train needs ~30 TEU of slots, so feeders qualify; only the smallest class is excluded.
+A55   Climate model
+B55   Aerosol for 1K (t/yr)
+C55   Vessels needed
+D55   % of eligible fleet
+E55   ="Cost at tab-1 power, "&TEXT($B$6,"$#,##0")&"/t ($B/yr)"
+A56   CESM2 (optimistic)
+B56   ='6a. Cooling Model - Global'!I34
+C56   =B56/$B$47
+D56   =C56/$B$54
+E56   =B56*$B$6/10^9
+A57   CESM2-Ghosh
+B57   ='6a. Cooling Model - Global'!I35
+C57   =B57/$B$47
+D57   =C57/$B$54
+E57   =B57*$B$6/10^9
+A58   E3SMv2 (central)
+B58   ='6a. Cooling Model - Global'!I36
+C58   =B58/$B$47
+D58   =C58/$B$54
+E58   =B58*$B$6/10^9
+A59   UKESM1.0 (pessimistic)
+B59   ='6a. Cooling Model - Global'!I37
+C59   =B59/$B$47
+D59   =C59/$B$54
+E59   =B59*$B$6/10^9
+A61   Nozzle power sensitivity
+A62   To see this tab at a different nozzle power, change the selector on tab 1 (H17). Tab 3b re-sizes the train to the same 4.5 MW and every row above follows. Until 10/07 an energy-only approximation lived here.

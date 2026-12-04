@@ -110,7 +110,7 @@ H31   Structural default (target cooling 1 K).
 A32   Plume survival to cloud base (scenario)
 B32   0.3
 C32   fraction
-D32   Catch-all for every loss, including particles too small to become droplets. Assumption: same basis as the tab 5a survival factor (Frontiers plume review 2025; open research gap).	
+D32   In-plume coagulation and deposition losses to cloud base only; small particles are already removed in column F. Same basis as tab 5a (Frontiers plume review 2025; open research gap; range 0.1-0.5).
 A33   Model
 B33   Efficiency (K per Tg/yr)
 C33   Tg/yr (model size basis)

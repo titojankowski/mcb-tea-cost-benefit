@@ -106,7 +106,8 @@ H30   Structural default (neutral; no targeting bonus).
 A31   Target global cooling
 B31   1
 C31   K
-H31   Structural default (target cooling 1 K).
+D31   Scaled linearly from 2-3 K model runs (conservative for 1 K: cloud brightening saturates logarithmically, so the first 1 K likely takes ~2-3x less salt; linear kept as a simple approximation vs the 41x model spread).
+H31   Structural default (target 1 K). Non-linear saturation (~2-3x less salt for 1 K): Hirasawa et al. 2026 (https://doi.org/10.5194/egusphere-2026-5460, Table S1; https://doi.org/10.5194/gmd-19-3257-2026); Song et al. 2025 (https://doi.org/10.5194/acp-25-2473-2025).
 A32   Plume survival to cloud base (scenario)
 B32   0.5
 C32   fraction
@@ -157,7 +158,7 @@ F37   =($B$20/E37)^3*D19/$D$20
 G37   =C37*F37
 H37   =G37/$B$32
 I37   =H37*10^6
-A39   Note: Not accounting for direct aerosol forcing scales with salt mass, not droplets; significant above ~50 Tg/yr, dominant above ~200 Tg/yr.
+A39   Note: Not accounting for direct aerosol forcing (salt haze), which scales linearly with salt mass rather than droplets (~33% of E3SMv2 and ~67% of UKESM1 cooling; significant above ~50 Tg/yr, dominant above ~200 Tg/yr), making high-salt rows conservative. Sources: Hirasawa et al. 2026 (https://doi.org/10.5194/egusphere-2026-5460, sec. 5 & Table 2); Song et al. 2025 (https://doi.org/10.5194/acp-25-2473-2025); Ahlm et al. 2017 (https://doi.org/10.5194/acp-17-13071-2017).
 A40   Note on using these emission rates. Hirasawa et al. 2026 (J. Climate, Methods 2a) say their mass fluxes "are used to compare the MCB efficiency across models but should not be treated as estimates of the emission rates that would be required for MCB interventions in practice." The reason: each model emits idealized particles sized for that model (80-100 nm in CESM2 and E3SMv2, 172 nm in UKESM1), not what a real nozzle makes. How this tab bridges that: the size factor above converts each model's tonnes to our 150 nm particles on an equal-droplet basis, (150/d)^3 x (model CCN fraction / our 0.71), because only particles that become droplets brighten clouds (H. Hirasawa, pers. comm., Sep 2026; CCN fractions from Hirasawa et al. 2026 EGUsphere preprint, Table 1). Counting all particles instead, (150/d)^3 alone, made CESM2 and E3SMv2 about 5x more expensive. Limits: assumes all forcing is cloud forcing and both sizes last equally long; the salt's direct forcing (row 39) is not converted.
 A41   D. What a degree-year of cooling is worth (inputs; tabs 6b and 6c read these)
 A42   Global GDP

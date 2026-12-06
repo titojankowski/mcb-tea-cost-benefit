@@ -4,10 +4,10 @@ A2    Converts cost per tonne of aerosol (from the TEA) into cost per unit of co
 A4    Aerosol Delivery
 H4    Sources
 A5    Survival factor
-B5    0.3
+B5    0.5
 C5    fraction
-D5    Fraction surviving in-plume coagulation/deposition to cloud base. Open research gap (2025 plume review; CS-06 targets it). Range 0.1-0.5.
-H5    Hernandez-Jaramillo et al. 2025a, Front. Mar. Sci. 12:1450175, p.1: effectiveness "depends on what fraction of the sea salt aerosols are incorporated into clouds after being emitted"; still an open research gap, so 0.3 is a scenario choice.
+D5    Fraction surviving in-plume coagulation/deposition to cloud base. Central 0.5, range 0.3-0.7 (Stuart et al. 2013; Anand & Mayya 2015).
+H5    Stuart et al. 2013, ACP 13:10385 (doi:10.5194/acp-13-10385-2013): near-field coagulation survival ~0.7-0.8 at 1e16/s, ~0.54 global efficacy hit at 1e17/s; Anand & Mayya 2015, ACP: 0.19-0.63 across stability classes (low ~0.3). Field gap noted in Hernandez-Jaramillo et al. 2025a, Front. Mar. Sci. 12:1450175.
 A6    Boundary-layer mixing depth
 B6    900
 C6    m

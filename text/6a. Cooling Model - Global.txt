@@ -108,9 +108,10 @@ B31   1
 C31   K
 H31   Structural default (target cooling 1 K).
 A32   Plume survival to cloud base (scenario)
-B32   0.3
+B32   0.5
 C32   fraction
-D32   In-plume coagulation and deposition losses to cloud base only; small particles are already removed in column F. Same basis as tab 5a (Frontiers plume review 2025; open research gap; range 0.1-0.5).
+D32   In-plume coagulation and deposition losses to cloud base only; small particles are already removed in column F. Central 0.5, range 0.3-0.7 (same basis as tab 5a).
+H32   Stuart et al. 2013, ACP 13:10385 (doi:10.5194/acp-13-10385-2013): ~0.7-0.8 at 1e16/s, ~0.54 global hit at 1e17/s; Anand & Mayya 2015, ACP: 0.19-0.63 (low ~0.3).
 A33   Model
 B33   Efficiency (K per Tg/yr)
 C33   Tg/yr (model size basis)
